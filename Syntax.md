@@ -15,15 +15,22 @@ So the following syntax was invented
 * `{{?ref}}` for a biblio reference that automatically generates the entry as informative
 * `{{!ref}}` for a biblio reference that automatically generates the entry as normative
 
-### (()) and ((())) syntax
+### ((())) syntax
 
 Markdown does not have index entries.  kramdown-rfc emulates some asciidoc/pandoc syntax here.
+
+* Leading `!` ➔ primary flag is set
+* item/optional subitem comma-separated, either needs to be in quotes if it contains a comma
 
 ## Mapping kramdown's markdown elements to RFCXML
 
 It is not always straightforward how to elicit RFCXML behavior where markdown has been shaped by its HTML background.
 
 ### Footnotes ➔ crefs
+
+### Math handling (mostly untested)
+
+### Abbreviations ➔ automatic irefs
 
 ### Special IAL attributes
 
