@@ -2,6 +2,9 @@
 
 ## Additions to the kramdown syntax
 
+Some additional syntax was added to the standard markdown syntax as already exhibited by kramdown.
+Reference: `lib/kramdown-rfc2629.rb`, i.e., `class Kramdown::Parser::RFC2629Kramdown`
+
 ### {{}} syntax
 
 An internal reference with an empty link text should have the form `[](#RFC7252)`.
