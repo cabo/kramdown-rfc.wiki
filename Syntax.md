@@ -23,6 +23,26 @@ Markdown does not have index entries.  kramdown-rfc emulates some asciidoc/pando
 
 It is not always straightforward how to elicit RFCXML behavior where markdown has been shaped by its HTML background.
 
+### Footnotes ➔ crefs
+
+### Special IAL attributes
+
+Generally, IAL attributes are copied to the XML elements created.
+There is some special handling for
+
+* `id`, which is usually translated to `anchor`, so the #id syntax can be used in IALs
+* `href`, which is usually translated to `target`; in a link, it is translated to `xref` for internal links and `eref` for external ones; `&foo;` is converted to an entity reference
+
+There are also some element-specific hacks, such as:
+* translating `artwork-align` etc. on a figure to an `align` attribute etc. for the artwork in the figure.
+* translating `class` for code blocks into `type` (after removing the `language-` inserted by kramdown)
+* an attribute `cols` is translated into ttcol attributes for a table (so the writer does not have to memorize the arcane markdown table attribute syntax, which is also supported)
+* element content is turned into `title` attributes where needed (with some markup loss)
+* codespans are converted to `style="verb"`, em/strong to `emph`/`strong`
+
+* `vspace` hacks
+
+
 ## The YAML header
 
 Mostly documented by examples in [README.md](https://github.com/cabo/kramdown-rfc2629/blob/master/README.md#the-yaml-header)
