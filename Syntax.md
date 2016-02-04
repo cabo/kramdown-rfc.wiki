@@ -2,4 +2,18 @@
 
 ## Additions to the kramdown syntax
 
-## Ways that kramdown's markdown elements are mapped to RFCXML
+### {{}} syntax
+
+An internal reference with an empty link text should have the form `[](#RFC7252)`.
+Interestingly, this syntax is not specifically supported by kramdown.
+So the following syntax was invented
+
+* `{{ref}}` for an internal reference, regardless of biblio, section, figure, table.
+* `{{?ref}}` for a biblio reference that automatically generates the entry as informative
+* `{{!ref}}` for a biblio reference that automatically generates the entry as normative
+
+### (()) and ((())) syntax
+
+Markdown does not have index entries.  kramdown-rfc emulates some asciidoc/pandoc syntax here.
+
+## Mapping kramdown's markdown elements to RFCXML
