@@ -1,5 +1,7 @@
 # Elements of kramdown-rfc syntax
 
+This page is a memo about the various elements of the kramdown-rfc syntax.  It is not ordered by significance of the element, but by its technical aspects.
+
 ## Additions to the kramdown syntax
 
 Some additional syntax was added to the standard markdown syntax as already exhibited by kramdown.
@@ -14,6 +16,10 @@ So the following syntax was invented
 * `{{ref}}` for an internal reference, regardless of biblio, section, figure, table.
 * `{{?ref}}` for a biblio reference that automatically generates the entry as informative
 * `{{!ref}}` for a biblio reference that automatically generates the entry as normative
+
+Where ref is not a valid XML ID, it is prefixed by an underscore.
+
+To support referenced drafts evolving into RFCs without having to touch the entire document, they can be given a kramdown-internal symbolic name in the YAML, which is then referenced as `{{-name}}`.  Unfortunately, this does not work for other biblio references.
 
 ### ((())) syntax
 
