@@ -20,3 +20,9 @@ So the following syntax was invented
 Markdown does not have index entries.  kramdown-rfc emulates some asciidoc/pandoc syntax here.
 
 ## Mapping kramdown's markdown elements to RFCXML
+
+It is not always straightforward how to elicit RFCXML behavior where markdown has been shaped by its HTML background.
+
+## The YAML header
+
+Mostly documented by examples in [README.md](https://github.com/cabo/kramdown-rfc2629/blob/master/README.md#the-yaml-header)
