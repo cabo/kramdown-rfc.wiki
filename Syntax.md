@@ -26,7 +26,7 @@ To support referenced drafts evolving into RFCs without having to touch the enti
 Markdown does not have index entries.  kramdown-rfc emulates some asciidoc/pandoc syntax here.
 
 * Leading `!` ➔ primary flag is set
-* item/optional subitem comma-separated, either needs to be in quotes if it contains a comma
+* item/optional subitem comma-separated, either one needs to be in quotes if it contains a comma
 
 ## Mapping kramdown's markdown elements to RFCXML
 
