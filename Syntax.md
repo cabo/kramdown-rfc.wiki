@@ -229,12 +229,20 @@ An author key can be a single hash or an array of hashes, each an
 author entry.  An author entry has a combined initials/surname (`ins`)
 entry, a full `name`, and other keys as defined in RFCXML:
 
-| Name      | Element/Attribute |
-|-----------|-------------------|
-| role      | role              |
-| org       | organization      |
-| orgabbrev | organization/abbrev            |
-|           |                   |
+| Name      | Element/Attribute   |
+|-----------+---------------------|
+| role      | role                |
+| org       | organization        |
+| abbrev    | organization/abbrev |
+| street    | postal/street       |
+| city      | postal/city         |
+| region    | postal/region       |
+| code      | postal/code         |
+| country   | postal/country      |
+| phone     | phone               |
+| facsimile | facsimile           |
+| email     | email               |
+| uri       | uri                 |
 
 
 ## Sections
@@ -254,3 +262,10 @@ The sections are as follows:
 | middle   | Main body, chapters of the document |
 | back     | Back matter, appendices             |
 | fluff    | Unused, treated as comments         |
+
+In addition, sections `normative` and `informative` can be used to add
+XML material to the front of the respective reference sections (the
+text generated from the YAML header is appended to that text).  The
+usefulness of this function is limited as kramdown translates GIs and
+attribute names into lower case, and RFCXML inexplicably contains some
+mixed-case GIs; these therefore cannot be used from the markdown.
