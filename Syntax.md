@@ -81,4 +81,176 @@ There are also some element-specific hacks, such as:
 
 ## The YAML header
 
-Mostly documented by examples in [README.md](https://github.com/cabo/kramdown-rfc2629/blob/master/README.md#the-yaml-header)
+Mostly documented by examples in
+[README.md](https://github.com/cabo/kramdown-rfc2629/blob/master/README.md#the-yaml-header).
+
+The structure of the YAML header is mostly derived from the structure
+of the front matter in RFCXML.  The YAML header is a map (hash) with
+keys as defined below.
+
+Some of these keys create attributes in the `<rfc>` element, with the
+following abbreviations also available:
+
+| Name      | `<rfc>` Attribute |
+|-----------|-----------|
+| ipr       | ipr       |
+| docname   | docName   |
+| cat       | category  |
+| number    | number    |
+| obsoletes | obsoletes |
+| updates   | updates   |
+| seriesno  | seriesNo  |
+
+The following hash keys create front matter elements or their attributes:
+
+| Name   | XML                    | Type   |
+|--------|------------------------|--------|
+| title  | `<title>`              | String |
+| abbrev | `<title abbrev="...">` | String |
+| author | `<author...>`          | Author |
+| date   | `<date>`               | Date   |
+| area   | `<area>`               | String |
+| wg     | `<workgroup>`          | String |
+| kw     | `<keyword>`            | String |
+
+An Author is structured like an [author in the references list](#author).
+A date can be nil (for "n.d."), a YAML date, an integer for a year, or
+a string that will be parsed into YYYY-MM; an array of strings is
+joined and turned into the actual value of the `year` attribute.
+
+There are some additions for evoking other XML features:
+
+* `entity`: a hash named "entity" is turned into additional entity
+  declarations that then can be referenced as `{{&entityname}}` in the
+  text.
+
+  ~~~ yaml
+  entity:
+    SELF: "[RFC-XXXX]"
+  ~~~
+
+
+* `pi`: a hash named "pi" allows adding processing instructions of the form `<?rfc
+  name="value" ?>` to the front matter.  A value that is not given
+  (i.e., nil) is interpreted as "yes", as is `true`.  `false` turns
+  into "no".  
+
+  
+  ~~~ yaml
+  pi:
+    toc: yes
+    sortrefs: yes
+    symrefs: yes
+    compact: yes
+    comments: yes
+  ~~~
+
+
+  As an abbreviation, if all values are "yes", the hash
+  can be replaced by an array of names, as in:
+  
+  ~~~ yaml
+  pi: [toc, sortrefs, symrefs, compact, comments]
+  ~~~
+  
+### References
+
+The YAML keys `normative` and `informative` are maps (hashes) that
+create reference entries.  In each, a map key that is an RFC name, an
+I-D name, or one of the additional reference styles for external
+standards documents from W3C etc. (to be defined what is in bibxml2
+etc.) does not need a map value, as in:
+
+~~~
+normative:
+  RFC2119:
+  RFC7252:
+  I-D.ietf-core-block:
+  W3C.REC-xml.xml:
+~~~
+
+For references not in the `xml2rfc.ietf.org` libraries, more
+information has to be given (example with slightly over the top usage
+of seriesinfo):
+
+~~~
+informative:
+  TypedArray:
+    -: ta
+    target: https://www.khronos.org/registry/typedarray/specs/1.0/
+    title: Typed Array Specification
+    author:
+      -
+        ins: V. Vukicevic
+        name: Vladimir Vukicevic
+        org: Mozilla Corporation
+      -
+        ins: K. Russell
+        name: Kenneth Russell
+        org: Google, Inc.
+    seriesinfo:
+      ISBN: 9780470747995
+      DOI: 10.1109/MIC.2012.29
+    date: 2011-02-08
+    format:
+      TXT: http://foo.bar/baz.txt
+      PDF: http://foo.bar/baz.pdf
+    ann: >
+      This is a long annotation.
+~~~
+
+Here, `TypedArray` is the reference label as will be visible in the
+document, `-` is an alias name (see above), `target`, `title`,
+`seriesinfo`, `format`, `ann`otation, `date` and `author` are the parts of the
+reference as defined in RFCXML.  More information about [author](#author)s below.
+
+### Seriesinfo
+
+In RFCXML references, `seriesinfo` is sometimes used as a catchall for
+things that don't fit elsewhere.  A slightly over the top example:
+
+~~~ yaml
+    seriesinfo:
+      "ISO/IEC": JTC1/SC2/WG2 N4246R2
+      ISSN: "0001-0782"
+      "ACM Press": "Communications of the ACM vol 13 no 7 pp 422-426"
+       "in: ECMA-262 6th Edition,": "The ECMAScript 2015 Language Specification"
+      "Ph.D.": "Dissertation, University of California, Irvine"
+      ISBN: 9780470747995
+      DOI: 10.1109/MIC.2012.29
+      'CoRE ticket': '#204'
+      IEEE: "Transactions on Information Theory, Vol. 23, No. 3, pp. 337-343"
+      'HTTPBIS ticket': '#131, closed 2009-12-02'
+~~~
+
+### Author {#author}
+
+An author key can be a single hash or an array of hashes, each an
+author entry.  An author entry has a combined initials/surname (`ins`)
+entry, a full `name`, and other keys as defined in RFCXML:
+
+| Name      | Element/Attribute |
+|-----------|-------------------|
+| role      | role              |
+| org       | organization      |
+| orgabbrev | organization/abbrev            |
+|           |                   |
+
+
+## Sections
+
+After the YAML header, markdown sections are delimited by lines
+surrounded by empty lines, of the form:
+
+~~~
+--- sectionname
+~~~
+
+The sections are as follows:
+
+| Section  | Purpose                             |
+|----------|-------------------------------------|
+| abstract | Abstract                            |
+| middle   | Main body, chapters of the document |
+| back     | Back matter, appendices             |
+| fluff    | Unused, treated as comments         |
