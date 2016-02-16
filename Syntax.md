@@ -4,8 +4,10 @@ This page is a memo about the various elements of the kramdown-rfc syntax.  It i
 
 ## Additions to the kramdown syntax
 
-Some additional syntax was added to the standard markdown syntax as already exhibited by kramdown.
+Some additional syntax was added to the standard [markdown syntax as already exhibited by kramdown][Kramdown-Syntax].
 Reference: `lib/kramdown-rfc2629.rb`, i.e., class `Kramdown::Parser::RFC2629Kramdown`
+
+[Kramdown-Syntax]: http://kramdown.gettalong.org/syntax.html
 
 ### {{}} syntax
 
@@ -53,10 +55,12 @@ It is not always straightforward how to elicit RFCXML behavior where markdown ha
 
 ### Special IAL attributes
 
-(IAL = Inline Attribute List, a kramdown extension borrowed from
+(IAL = [Inline Attribute List][], a kramdown extension borrowed from
 Maruku.  Note that the kramdown support for ALD = Attribute Definition
 Lists comes free of charge with markdown and has been used to factor out
 some ugly, repetitive IALs.)
+
+[Inline Attribute List]: http://kramdown.gettalong.org/syntax.html#inline-attribute-lists
 
 Generally, IAL attributes are copied to the XML elements created.
 There is some special handling for
