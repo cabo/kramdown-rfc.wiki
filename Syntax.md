@@ -42,25 +42,59 @@ It is not always straightforward how to elicit RFCXML behavior where markdown ha
 
 ### Footnotes ➔ crefs
 
+Footnotes turn into [crefs][] (editing comments).  Note that
+[IALs][inline-attribute-lists] are needed to add a source attribute,
+making this a bit unwieldy unless complemented with an [ALD][ALDs]:
+
+~~~
+Another questionable paragraph.[^1]{: source="observer"}
+
+[^1]: so why not delete it
+
+<!-- taking the noise out into an ALD: -->
+
+{:cabo: source="cabo"}
+
+(This section to be removed by the RFC editor.)[^2]{:cabo}
+
+[^2]: are we sure about this?
+~~~
+
+[crefs]: http://tools.ietf.org/html/rfc7749#section-2.12
+
 ### Math handling (mostly unimplemented)
 
 ### Abbreviations ➔ automatic irefs
 
-```
+A kramdown mapping from an abbreviation to a full phrase is instead
+used to automatically create index entries.
+
+~~~
+*[IANA]:
 *[MUST]: BCP19
 *[MAY]: BCP19
 *[MUST NOT]: BCP19
 *[SHALL]: BCP19
-```
+*[CBOR]: (((Object Representation, Concise Binary))) (((CBOR)))
+~~~
+
+The word in square brackets (which must match exactly,
+case-sensitively) is entered into the index automatically for each
+place where it occurs.  If no title is given, just the word is entered
+(first example).  If one is given, that becomes the main item (the
+auto-indexed word becomes the subitem, second example and following).  If full
+control is desired (e.g., for multiple entries per occurrence), just
+write down the full index entries instead (last example).
 
 ### Special IAL attributes
 
-(IAL = [Inline Attribute List][], a kramdown extension borrowed from
-Maruku.  Note that the kramdown support for ALD = Attribute Definition
-Lists comes free of charge with markdown and has been used to factor out
+(IAL = [Inline Attribute Lists][IALs], a kramdown extension borrowed from
+Maruku.  Note that the kramdown support for ALD = [Attribute Definition
+Lists][ALDs] comes free of charge with markdown and has been used to factor out
 some ugly, repetitive IALs.)
 
-[Inline Attribute List]: http://kramdown.gettalong.org/syntax.html#inline-attribute-lists
+[IALs]: http://kramdown.gettalong.org/syntax.html#inline-attribute-lists
+[ALDs]: http://kramdown.gettalong.org/syntax.html#attribute-list-definitions
 
 Generally, IAL attributes are copied to the XML elements created.
 There is some special handling for
