@@ -12,7 +12,9 @@ Reference: `lib/kramdown-rfc2629.rb`, i.e., class `Kramdown::Parser::RFC2629Kram
 ### {{}} syntax
 
 In markdown, an internal reference with an empty link text should have the form `[](#RFC7252)`.
-Interestingly, this syntax (empty link text) is [specifically not supported by kramdown](http://kramdown.gettalong.org/syntax.html#inline-links).
+Interestingly, this syntax (empty link text) has
+[specifically not been supported by kramdown](http://kramdown.gettalong.org/syntax.html#inline-links),
+[but that is being changed with the upcoming next release](https://github.com/gettalong/kramdown/commit/6aefeff25e74cbf66c1df3b5a0e68bc05157eb08).
 
 So the following syntax for an internal reference with empty link text
 was invented (note that the `#` is implied unless ref is a full URI [1.0.29]):
@@ -148,9 +150,13 @@ The following hash keys create front matter elements or their attributes:
 | kw     | `<keyword>`            | String |
 
 An Author is structured like an [author in the references list](#author).
-A date can be nil (for "n.d."), a YAML date, an integer for a year, or
-a string that will be parsed into YYYY-MM; an array of strings is
-joined and turned into the actual value of the `year` attribute.
+A date can be null (for "n.d."), a YAML date, an integer for a year,
+or a string that will be parsed into YYYY-MM (defaulting to now if
+that parse fails); an array of strings is joined and turned into the
+actual value of the `year` attribute.
+
+~~~
+~~~
 
 There are some additions for evoking other XML features:
 
