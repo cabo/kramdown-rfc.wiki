@@ -30,8 +30,10 @@ online tools as it is for Makefile-driven draft generation.)
 
 In markdown, an internal reference with an empty link text should have the form `[](#RFC7252)`.
 Interestingly, this syntax (empty link text) has
-[specifically not been supported by kramdown](http://kramdown.gettalong.org/syntax.html#inline-links),
-[but that is being changed with the upcoming next release](https://github.com/gettalong/kramdown/commit/6aefeff25e74cbf66c1df3b5a0e68bc05157eb08).
+[historically not been supported by kramdown](http://kramdown.gettalong.org/syntax.html#inline-links),
+[but that bas been changed with the upstream kramdown release 1.10](https://github.com/gettalong/kramdown/commit/6aefeff25e74cbf66c1df3b5a0e68bc05157eb08).
+In any case, tool support may be limited for empty link text (e.g.,
+the link might simply be invisible).
 
 So the following syntax for an internal reference with empty link text
 was invented (note that the `#` is implied unless ref is a full URI [1.0.29]):
