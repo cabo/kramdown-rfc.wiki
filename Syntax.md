@@ -294,7 +294,7 @@ author entry.  An author entry has a combined initials/surname (`ins`)
 entry, a full `name`, and other keys as defined in RFCXML:
 
 | Name      | Element/Attribute   |
-|-----------+---------------------|
+|-----------|---------------------|
 | role      | role                |
 | org       | organization        |
 | abbrev    | organization/abbrev |
