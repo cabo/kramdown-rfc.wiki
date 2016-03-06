@@ -81,7 +81,12 @@ Another questionable paragraph.[^1]{: source="observer"}
 
 [crefs]: http://tools.ietf.org/html/rfc7749#section-2.12
 
-### Math handling (mostly unimplemented)
+### Math handling
+
+Since 1.0.30, kramdown-rfc converts display math into a crude ASCII
+art form (using the _tex2mail_ tool, if available).  This is probably
+useful only for a minority of applications.  There is also no way to
+do embedded math (i.e., within a paragraph).
 
 ### Abbreviations ➔ automatic irefs
 
