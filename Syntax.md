@@ -326,3 +326,28 @@ text generated from the YAML header is appended to that text).  The
 usefulness of this function is limited as kramdown translates GIs and
 attribute names into lower case, and RFCXML inexplicably contains some
 mixed-case GIs; these therefore cannot be used from the markdown.
+
+## Avoiding Pitfalls
+
+While markdown text entry usually provides a smooth experience, there are a few
+pitfalls that need to be watched:
+
+* Use of `<something>` without intending to create an XML element ---
+  always escape left angle brackets that could be mistaken for XML with `\<` constructs.
+  (The symptom may be that the XML-like text is simply swallowed, a
+  hard to understand error message from xml2rfc, or weird formatting.)
+
+* Use of beyond-ASCII characters together with `coding: us-ascii` ---
+  don't use `coding: us-ascii` unless you really need it.
+  xml2rfc can usually convert beyond-ASCII characters into ASCII for
+  the text version, and the HTML version may even benefit from the
+  correct beyond-ASCII characters.  (For final submission, of course
+  the RFC-editor "non-ASCII" guidelines need to be fulfilled.)
+
+* Use of HT characters (horizontal tabs).  In the best case, they will
+  unpredictably mess up the alignment of artwork; in the worst case
+  they will send xml2rfc into a loop.  Avoid horizontal tabs and other
+  control characters in the markdown input.
+
+Some of these pitfalls could be addressed by adding some detection in
+the kramdown-rfc converter, but not all of them.
