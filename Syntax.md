@@ -9,6 +9,23 @@ Reference: `lib/kramdown-rfc2629.rb`, i.e., class `Kramdown::Parser::RFC2629Kram
 
 [Kramdown-Syntax]: http://kramdown.gettalong.org/syntax.html
 
+### File inclusion
+
+Files can be included with the syntax `{::include fn}` (this needs to
+be flush left in column 1).  A typical example from a recent RFC,
+where the contents of a figure was machine-generated:
+
+```markdown
+~~~~~~~~~~
+{::include ../ghc/packets-new/p4.out}
+~~~~~~~~~~
+{: #example2 title="A longer RPL example"}
+```
+
+(Note that this can be suppressed for use in servers by setting the
+environment variable `KRAMDOWN_SAFE`; it may not be as useful for
+online tools as it is for Makefile-driven draft generation.)
+
 ### {{}} syntax
 
 In markdown, an internal reference with an empty link text should have the form `[](#RFC7252)`.
