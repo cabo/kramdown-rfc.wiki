@@ -40,7 +40,7 @@ was invented (note that the `#` is implied unless ref is a full URI [1.0.29]):
 * `{{?ref}}` for a biblio reference that automatically generates the entry as informative
 * `{{!ref}}` for a biblio reference that automatically generates the entry as normative
 
-Where ref is not a valid XML ID, it is prefixed by an underscore.
+Where ref is not valid syntax for an XML ID, it is prefixed by an underscore.
 
 To support referenced drafts evolving into RFCs without having to
 touch the entire document, they can be given a kramdown-internal
