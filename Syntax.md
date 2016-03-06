@@ -174,13 +174,12 @@ The following hash keys create front matter elements or their attributes:
 | kw     | `<keyword>`            | String |
 
 An Author is structured like an [author in the references list](#author).
-A date can be null (for "n.d."), a YAML date, an integer for a year,
+A date can be null (for "n.d."), a YAML date (as in 2016-03-06), an
+integer for a year (2016),
 or a string that will be parsed into YYYY-MM (defaulting to now if
 that parse fails); an array of strings is joined and turned into the
 actual value of the `year` attribute.
 
-~~~
-~~~
 
 There are some additions for evoking other XML features:
 
