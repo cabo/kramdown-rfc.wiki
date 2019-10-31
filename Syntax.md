@@ -179,7 +179,9 @@ integer for a year (2016),
 or a string that will be parsed into YYYY-MM (defaulting to now if
 that parse fails); an array of strings is joined and turned into the
 actual value of the `year` attribute.
-
+Explicitly setting the date to false makes the date disappear; this is
+not the same as leaving it out (setting it to null, effectively), as
+the "n.d." can serve as a reminder to the author that a date is missing.
 
 There are some additions for evoking other XML features:
 
@@ -189,7 +191,7 @@ There are some additions for evoking other XML features:
 
   ~~~ yaml
   entity:
-    SELF: "[RFC-XXXX]"
+    SELF: "[RFCXXXX]"
   ~~~
 
 
