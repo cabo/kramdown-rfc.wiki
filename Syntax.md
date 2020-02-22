@@ -204,6 +204,7 @@ There are some additions for evoking other XML features:
   ~~~ yaml
   pi:
     toc: yes
+    tocdepth: 4
     sortrefs: yes
     symrefs: yes
     compact: yes
@@ -212,7 +213,7 @@ There are some additions for evoking other XML features:
 
 
   As an abbreviation, if all values are "yes", the hash
-  can be replaced by an array of names, as in:
+  can be replaced by an array of names, as in (without the `tocdepth` setting):
   
   ~~~ yaml
   pi: [toc, sortrefs, symrefs, compact, comments]
