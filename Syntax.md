@@ -360,3 +360,80 @@ pitfalls that need to be watched:
 
 Some of these pitfalls could be addressed by adding some detection in
 the kramdown-rfc converter, but not all of them.
+
+### Pitfalls in YAML
+
+The YAML format that kramdown-rfc2629 uses for its structured header
+is trying to be a user-friendly configuration file format.  Most text
+strings can be written without using quote characters around them.
+However, in the process, YAML makes some assumptions that may lead to
+surprising results.
+
+* What looks like a number is parsed as a number.  For most data items
+  in the YAML header, this is then converted back into a string.
+  However, the number parsing may lead to surprises, such as
+  interpretation as an octal number:
+
+  ~~~ YAML
+  code: 02700
+  ~~~
+
+  ... which becomes 1472 when converted back to a (now decimal)
+  string.  Instead, one should write:
+
+  ~~~ YAML
+  code: "02700"
+  ~~~
+
+* YAML detects other formats, such as Booleans, Dates, etc.
+  When turned back into strings, unquoted
+  n|N|no|No|NO|false|False|FALSE|off|Off|OFF become `false`, and
+  unquoted y|Y|yes|Yes|YES|true|True|TRUE|on|On|ON become `true`.
+
+  If in doubt, do quote.
+
+* YAML syntax such as embedded colons are interpreted, so the
+  following leads to a syntax error:
+
+  ~~~ YAML
+  title: XDR: External Data Representation Standard
+  ~~~
+
+  Quoting is one way to handle this, but the preferred way to enter
+  free-form text in a YAML field is the `>` syntax:
+
+  ~~~ YAML
+  title: >
+    XDR: External Data Representation Standard
+  ~~~
+
+  Note that the indented lines become the text; it can be continued
+  over multiple lines up to the next outdented line:
+
+  ~~~ YAML
+  title: >
+    Information technology —
+    Procedures for the operation of object identifier
+    registration authorities:
+    General procedures and top arcs of the international
+    object identifier tree
+  author:
+    org: International Telecommunications Union
+  ~~~
+
+  Internal newlines and following indentation are converted to a
+  single space when this format is parsed, so the preceding example is
+  exactly equivalent to the following:
+
+  ~~~ YAML
+  title: >
+    Information technology — Procedures for the operation of object
+    identifier registration authorities: General procedures and top
+    arcs of the international object identifier tree
+  author:
+    org: International Telecommunications Union
+  ~~~
+
+
+<!--  LocalWords:  Booleans YAML outdented kramdown IAL RFCXML
+ -->
