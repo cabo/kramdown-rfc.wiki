@@ -57,6 +57,57 @@ emulates some asciidoc/pandoc syntax here.
 * Leading `!` ➔ primary flag is set
 * item/optional subitem comma-separated, either one needs to be in quotes if it contains a comma
 
+### {{{}}} syntax
+
+RFCXMLv3 has some special treatment for contact names, via the
+`<contact/>` element.
+
+kramdown-rfc provides some basic syntax for `<contact/>` in text:
+
+`{{{Jürgen Möllemann}}}`
+and
+`{{{トヨタ自動車株式会社}{Toyota Jidosha}}}`
+create contact elements with fullname and optionally asciiFullname attributes:
+
+~~~
+<contact fullname="Jürgen Möllemann"/>
+<contact fullname="トヨタ自動車株式会社" asciiFullname="Toyota Jidosha"/></t>
+~~~
+
+(The transliteration of the second example is somewhat wrong, but we
+don’t have latinFullname, just asciiFullname; this will need to be
+fixed in the course of the upcoming beyond-ASCII renovation of RFCXMLv3.)
+
+Note that with the current XML2RFC implementation of RFCXMLv3 there is
+no need to input asciiFullnames for fullnames that are using Latin
+characters only.
+
+Also, the RFCXMLv3 grammar used by XML2RFC has mysterious limitations
+in the context where a `<contact/>` can be used.  (This can be fixed
+using a [hack][], but that doesn't help with the installations in the
+I-D submit system and at the RFC editor.)
+
+[hack]: http://www.tzi.de/~cabo/contact-hack.sh
+
+Within the limitations created by the above grammar issues, this
+syntax can also be abused to work around limitations in using beyond-ASCII
+characters in running text:
+
+~~~
+set {{{α}{}}}<sub>aimd</sub> to 1 once W<sub>est</sub> reaches W_max (#2)
+{{{Voilà}}}.
+~~~
+
+This makes use of the undocumented XML2RFC feature that beyond-Latin
+fullnames can be used with an empty asciiFullname, leading to the
+weird bracefest around the α (which is Greek, not Latin).
+
+
+(And please note the discussion in
+<https://mailarchive.ietf.org/arch/msg/rfc-markdown/e9nnRhTVna5zM2wyfa-l-smYUMw>
+for why I ultimately did go ahead with syntax for mentioning human
+names that remotely reminds one of triple parentheses.)
+
 ## Mapping kramdown's markdown elements to RFCXML
 
 It is not always straightforward how to elicit RFCXML behavior where markdown has been shaped by its HTML background.
