@@ -26,7 +26,7 @@ where the contents of a figure was machine-generated:
 environment variable `KRAMDOWN_SAFE`; it may not be as useful for
 online tools as it is for Makefile-driven draft generation.)
 
-### {{}} syntax
+### {{}} syntax (links)
 
 In markdown, an internal reference with an empty link text should have the form `[](#RFC7252)`.
 Interestingly, this syntax (empty link text) has
@@ -49,7 +49,7 @@ touch the entire document, they can be given a kramdown-internal
 symbolic name in the YAML, which is then referenced as `{{-name}}`.
 (1.0.29 adds support for adding alias names to other biblio references.)
 
-### ((())) syntax
+### ((())) syntax (index entries)
 
 Markdown does not have syntax for index entries.  kramdown-rfc
 emulates some asciidoc/pandoc syntax here.
@@ -57,7 +57,7 @@ emulates some asciidoc/pandoc syntax here.
 * Leading `!` ➔ primary flag is set
 * item/optional subitem comma-separated, either one needs to be in quotes if it contains a comma
 
-### {{{}}} syntax
+### {{{}}} syntax (contact names)
 
 RFCXMLv3 has some special treatment for contact names, via the
 `<contact/>` element.
