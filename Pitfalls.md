@@ -1,0 +1,86 @@
+# Common Pitfalls
+
+## Triggering Markdown Syntax Involuntarily
+
+It is quite common that kramdown interprets some of the text that is
+supposed to go into a document as markup.
+Usually, the remedy is adding a backslash (`\`).
+
+An opening square bracket (`[`) is interpreted as starting a link.
+In most cases, this just causes a warning, but to silence the warning,
+use a backslash (`\[`).
+
+Underscores are used to delimit emphasis (italics or bold) if used in
+pairs, even if they occur within a word.  Again, backslash to the
+rescue (`\_`).  Similar problems can be caused for asterisks (prevent
+with `\*`).  (Backslashes are not needed if the underscore/asterisk is
+delimited by spaces.)
+
+The worst offender is probably the pipe (vertical bar) symbol: `|`.
+Kramdown is rather aggressive in interpreting this as a table cell
+boundary, except in a code block or a code span.
+(This has been recognized as a bug in kramdown, but is hard to fix in
+a backward compatible way.)
+A common trick is also to enter a broken bar (`¦`, U+00A6), which is
+then re-interpreted by xml2rfc as a vertical bar.
+
+If you want to start a paragraph with something that looks like a list
+item marker, you need to escape it.  This is done by escaping the
+period in what might look like an ordered list or the list item marker
+in what would look like an unordered
+list:
+
+~~~ markdown
+1984\. It was great
+
+\- others say that, too!
+~~~
+
+## Reference Pitfalls
+
+kramdown-rfc provides a highly automated mechanism for including
+bibliographic references (called citations here).  Sometimes the
+automation can get in the way, or a conflict can turn up with
+xml2rfc's XML-based rules.
+
+### Reference Anchors
+
+Like all anchors, reference anchors (the
+short names that occur in the square brackets at the point of
+citation and in the references sections) need to be XML names in
+xml2rfc.  As it is generally unwise to use characters outside ASCII
+in xml2rfc, this limits the first character of a reference anchor to
+upper or lower case ASCII letters (A-Z, a-z) and underscores (`_`);
+followon characters can also use ASCII digits (0-9), ASCII minus
+(`-`), and dots (`.`).
+kramdown-rfc has some feeble mechanisms to insert a leading `_`
+where a digit is used as the start of an anchor, but this is not
+well-debugged territory (most document authors would rather choose a
+better alternative anchor than rely on this cop-out).
+Note that the XML syntax also excludes colons, which can be popular
+for some standards references.
+
+Kramdown's automation classifies some reference anchors as subject to
+automation.  This includes anchors that
+start with `rfc`, `bcp`, or `std` (lower or upper case), and anchors
+that start with a sequence of two or more uppercase characters,
+numbers, or dashes followed by a dot, e.g., `I-D.`, `IANA.`, `IEEE.`,
+`W3C.`, currently limited to this (potentially growing) set:
+
+* BCP, RFC, STD as mentioned above, and I-D -- generated automatically
+  out of IETF datatracker and RFC-editor bibliographic information,
+* IANA, generated automatically out of IANA registry names,
+* DOI, generated automatically out of data supplied by dx.doi.org, and
+* 3GPP and SDO-3GPP, ANSI, CCITT, FIPS, IEEE, ISO, ITU, NIST, OASIS,
+  PKCS, W3C -- note that many of these point to collections of
+  references that are not currently being updated; this, and the level
+  of overall coverage of other SDOs, is likely to change in the course
+  of 2021.
+
+Where interaction with automation is not desired (i.e., manual
+specification), anchors should be chosen that do not follow these
+conventions.
+
+## Further Reading
+
+* [Kramdown Syntax Documentation](https://kramdown.gettalong.org/syntax.html)
