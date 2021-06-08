@@ -81,6 +81,19 @@ Where interaction with automation is not desired (i.e., manual
 specification), anchors should be chosen that do not follow these
 conventions.
 
+## Interaction with Markdown editors and processors
+
+### VSCode
+
+VSCode seems to need a line of three dots (`...`) at the end of the
+front matter YAML, before the abstract separator.
+
+### Github
+
+To show a table, github needs to have pipe symbols (`|`) throughout,
+no `+` signs where horizontal and vertical rules cross.
+
+
 ## Further Reading
 
 * [Kramdown Syntax Documentation](https://kramdown.gettalong.org/syntax.html)
