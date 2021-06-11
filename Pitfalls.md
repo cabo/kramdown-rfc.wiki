@@ -93,6 +93,37 @@ front matter YAML, before the abstract separator.
 To show a table, github needs to have pipe symbols (`|`) throughout,
 no `+` signs where horizontal and vertical rules cross.
 
+## Trailing Whitespace
+
+Giving a meaning to trailing whitespace is one of the
+big blunders that John Gruber made when defining markdown.
+
+Kramdown-rfc plays along, but the whole thing is so error-prone that
+Martin Thomson in his widely used I-D-template created a commit hook
+that prevents committing changes that introduce trailing whitespace.
+
+Which maybe is a reasonable thing to do, but it creates an interesting
+failure situation: Somebody manages to sneak in a commit that does
+create trailing whitespace.
+If somebody tries to edit the document that has been updated with that
+commit, they can’t commit their changes because the commit hook
+doesn’t let them commit their edit that still has the trailing
+whitespace from the previous commit.
+
+Of course, modern editors have easy ways to get rid of trailing
+whitespace (e.g., `M-x delete-trailing-whitespace RET` in emacs), but
+the next committer...
+
+1. first has to diagnose the problem,
+2. needs to find that command that they may not need too often,
+3. litters their PR with all those whitespace changes because they'd
+   lose the changes in the working copy otherwise.
+
+I don’t know a way to avoid trailing whitespace that doesn’t have that
+problem, or I would already have suggested that change to Martin.
+
+TL;DR, yes, best avoid committing trailing whitespace.
+
 
 ## Further Reading
 
