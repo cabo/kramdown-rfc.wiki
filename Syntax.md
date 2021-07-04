@@ -189,6 +189,13 @@ There are also some element-specific hacks, such as:
 
 * `vspace` hacks [TODO]
 
+The canonical way to include YANG as sourcecode is:
+
+    ~~~~ yang
+    {::include yang/ietf-voucher-latest.yang}
+    ~~~~
+    {: sourcecode-markers="true" sourcecode-name="ietf-voucher@2021-07-02.yang”}
+
 
 ## The YAML header
 
