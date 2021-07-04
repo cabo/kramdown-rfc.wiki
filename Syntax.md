@@ -181,7 +181,8 @@ There is some special handling for
 
 There are also some element-specific hacks, such as:
 
-* translating `artwork-align` etc. on a figure to an `align` attribute etc. for the artwork in the figure.
+* translating `artwork-align` etc. on a figure to an `align` attribute
+  etc. for the artwork in the figure (same for `sourcecode-markers` and `sourcecode-name`).
 * translating `class` for code blocks into `type` (after removing the `language-` inserted by kramdown)
 * an attribute `cols` is translated into ttcol attributes for a table (so the writer does not have to memorize the arcane markdown table attribute syntax, which is also supported)
 * element content is turned into `title` attributes where needed (with some markup loss)
