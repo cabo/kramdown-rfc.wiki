@@ -6,4 +6,4 @@ This wiki will contain some development documents in the process of updating to 
 
 [Working with SVG graphics](https://github.com/cabo/kramdown-rfc2629/wiki/SVG)
 
-[Autoloading display of HTML in browser](https://github.com/cabo/kdwatch)
+[Autoloading display of HTML in browser](https://github.com/cabo/kdwatch/blob/main/README.md)
