@@ -158,7 +158,7 @@ The abstract comes after the frontmatter, and is a short section describing the 
 
 For example,
 
-~~~
+~~~ markdown
 --- abstract
 
 This document documents how documents should document other documents.
@@ -190,6 +190,23 @@ Markup inside a note section has the same syntax as document content.
 ### Source Code
 
 ### Index Entries
+
+A document index can be created by manually annotating each occurrence of the terms to be indexed, like this:
+
+~~~ markdown
+The (((!widget))) can be inserted into the (((flux capacitor))) when necessary.
+~~~
+
+Here, the occurrence of "widget" in this sentence will be flagged as the primary reference for the term in the index, due to the `!` preceding the term. Use quotes around terms with unusual characters.
+
+Alternatively, indices can be automatically created by using the kramdown "abbrev" syntax somewhere in the document:
+
+~~~ markdown
+*[flux capacitor]:
+*[widget]: Things
+~~~
+
+Here, all occurrences of "flux capacitor" in the document will be indexed, and all occurrences of "widget" will be indexed under "Things".
 
 ### Contact Names
 
