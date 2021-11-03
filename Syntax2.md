@@ -12,7 +12,7 @@ The YAML header contains document metadata that maps to that expected by the [XM
 * `cat` or `category`: Document category
 * `date` (date): Publication date 
 * `docname`: The document filename 
-* `entity` (hash): XML entity declarations that can be referenced as `{{&entityname}} in the text. 
+* `entity` (hash): XML entity declarations that can be referenced as `{{&entityname}}` in the text. 
 * `informative` (hash): Informative references; see below for content model
 * `ipr` (string): Intellectual property status of the document 
 * `kw` (string): Keyword(s) applicable to the document 
