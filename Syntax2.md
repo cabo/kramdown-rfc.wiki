@@ -85,7 +85,9 @@ author:
 
 ## References
 
-Normative references (in the `normative` and `informative` hashes, respectively) have keys that are used as the short _reference identifier_ for the reference within the document, and values that can take many forms.
+The details of references used in the document are normally held in the `normative` and `informative` hashes, with each key of these hashes being used as the short _reference identifier_ for the reference within the document.
+
+The values of the references can take three forms: automatic, aliased, or full references, depending on your needs. Note that it is not necessary to list references in the front matter if they are fully-defined inline.
 
 ### Automatic References
 
