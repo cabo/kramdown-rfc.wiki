@@ -47,7 +47,7 @@ entity:
 
 ## References
 
-Normative references (in the `normative` and `informative` hashes, respectively) have keys that are used as the short _reference identifier_ ([`anchor` attribute of `reference`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.40.1)) for the reference within the document, and values that can take many forms.
+Normative references (in the `normative` and `informative` hashes, respectively) have keys that are used as the short _reference identifier_ for the reference within the document, and values that can take many forms.
 
 ### Automatic References
 
