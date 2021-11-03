@@ -8,13 +8,15 @@ The YAML header contains document metadata that maps to that expected by the [XM
 
 * `abbrev` (string): Abbreviated variant of the document title ([`abbrev` attribute of `title`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.60.1))
 * `area` (string): The IETF area to which this document relates ([`area` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.4))
-* `author` (hash): Information about a document's author ([`author` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.7))
+* `author` (hash): Information about a document's author; see below for content model ([`author` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.7))
 * `cat` or `category`: 
 * `date` (date): Publication date ([`date` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.17))
 * `docname`: 
 * `entity` (hash): Additional entity declarations that can be referenced as `{{&entityname}} in the text. 
+* `informative` (hash): Informative references; see below for content model
 * `ipr` (string): Intellectual property status of the document ([`ipr` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.17))
 * `kw` (string): Keyword(s) applicable to the document ([`keyword` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.28))
+* `normative` (hash): Normative references; see below for content model
 * `number` (string): 
 * `obsoletes`: RFC number(s) or Internet-Draft name(s) that this document will obsolete ([`obsoletes` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.8)
 * `pi` (hash or array): Processing instructions to add to the XML. If a hash, names map to values; if an array, all values are "yes".
@@ -36,6 +38,8 @@ area: General
 wg: gendispatch
 keyword: fabulous
 pi: [toc, tocindent, sort refs, symrefs, strict, compact, inline]
+entity:
+  SELF: "[RFCXXXX]"
 ~~~
 
 ### Authors
