@@ -154,6 +154,18 @@ informative:
 
 ## `abstract` -- Abstract
 
+The abstract comes after the frontmatter, and is a short section describing the document's purpose.
+
+For example,
+
+~~~
+--- abstract
+
+This document documents how documents should document other documents.
+~~~
+
+Markup inside a back section has the same syntax as document content.
+
 ## `note_*` -- Note(s)
 
 One or more additional sections can be created before or after the document content by staring a section header with `note_` and appending what the section's title should become.
