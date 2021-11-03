@@ -164,7 +164,7 @@ For example,
 This document documents how documents should document other documents.
 ~~~
 
-Markup inside a back section has the same syntax as document content.
+Markup inside an abstract section has the same syntax as document content.
 
 ## `note_*` -- Note(s)
 
