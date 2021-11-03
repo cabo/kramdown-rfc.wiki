@@ -86,3 +86,30 @@ When a referenced document is not available in [xml2rfc.ietf.org](https://xml2rf
 * `target` (string): A URL for the referenced document 
 * `title` (string): The referenced document's title
 
+For example,
+
+~~~ yaml
+informative:
+  TypedArray:
+    -: ta
+    target: https://www.khronos.org/registry/typedarray/specs/1.0/
+    title: Typed Array Specification
+    author:
+      -
+        ins: V. Vukicevic
+        name: Vladimir Vukicevic
+        org: Mozilla Corporation
+      -
+        ins: K. Russell
+        name: Kenneth Russell
+        org: Google, Inc.
+    seriesinfo:
+      ISBN: 9780470747995
+      DOI: 10.1109/MIC.2012.29
+    date: 2011-02-08
+    format:
+      TXT: http://foo.bar/baz.txt
+      PDF: http://foo.bar/baz.pdf
+    ann: >
+      This is a long annotation.
+~~~
