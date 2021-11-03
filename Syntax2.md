@@ -187,7 +187,24 @@ Markup inside a note section has the same syntax as document content.
 
 # `middle` -- Document Content
 
-## References
+## External References
+
+References to external documents can take a few different forms. 
+
+### Direct References
+
+When a referenced document is defined in the front matter, it can be referenced inline using its reference identifier:
+
+~~~ markdown
+This is a very pleasing paragraph, but to fully understand it, 
+you need to read the preceding specification {{RFC9999}}.
+~~~
+
+### Inline References
+
+### Section References
+
+## Internal References
 
 ## Source Code
 
