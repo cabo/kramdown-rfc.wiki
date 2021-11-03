@@ -216,7 +216,7 @@ A document index can be created by manually annotating each occurrence of the te
 The (((!widget))) can be inserted into the (((flux capacitor))) when necessary.
 ~~~
 
-Here, the occurrence of "widget" in this sentence will be flagged as the primary reference for the term in the index, due to the `!` preceding the term. Use quotes around terms with unusual characters.
+Here, the occurrence of "widget" in this sentence will be flagged as the primary reference for the term in the index, due to the `!` preceding the term. "Flux capacitor" will be indexed as well. Use quotes around terms with unusual characters.
 
 Alternatively, indices can be automatically created by using the kramdown "abbrev" syntax somewhere in the document:
 
