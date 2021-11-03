@@ -2,13 +2,13 @@ _This page is a work in progress._
 
 This page documents syntax specific to kramdown-rfc2629. See [kramdown's markdown syntax guide](http://kramdown.gettalong.org/syntax.html) for generic syntax. 
 
-kramdown-rfc2629 documents are markdown documents with multiple sections, each delimited by a new line starting with `---` and followed by a name. 
+kramdown-rfc2629 documents are markdown documents with multiple sections, each delimited by a new line starting with `---` and followed by a name. The possible sections are:
 
-* Frontmatter
-* Abstract
-* Optional Note(s)
-* Document Content
-* Backmatter
+* Frontmatter - _required_
+* Abstract - _required_
+* Note(s) - _optional_
+* Document Content - _required_
+* Backmatter - _optional_
 
 # Frontmatter
 
@@ -153,8 +153,25 @@ informative:
 
 ## `abstract` -- Abstract
 
-## `note-*` -- Optional Notes
+## `note_*` -- Note(s)
+
+One or more additional sections can be created before or after the document content by staring a section header with `note_` and appending what the section's title should become.
+
+For example:
+
+~~~
+---note_Note_to_Readers
+
+You probably don't want to read this yet.
+~~~
+
+This will insert a section titled "Note to Readers" with the content indicated.
+
+Markup inside a note section has the same syntax as document content.
+
 
 ## `middle` -- Document Content
 
 ## `back` -- Backmatter
+
+Markup inside a back section has the same syntax as document content.
