@@ -18,7 +18,7 @@ The YAML header contains document metadata that maps to that expected by the [XM
 * `kw` (string): Keyword(s) applicable to the document ([`keyword` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.28))
 * `normative` (hash): Normative references; see below for content model
 * `number` (string): 
-* `obsoletes`: RFC number(s) or Internet-Draft name(s) that this document will obsolete ([`obsoletes` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.8)
+* `obsoletes` (string): RFC number(s) or Internet-Draft name(s) that this document will obsolete ([`obsoletes` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.8)
 * `pi` (hash or array): Processing instructions to add to the XML. If a hash, names map to values; if an array, all values are "yes".
 * `seriesno`:
 * `title` (string): The document title ([`title` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.60))
