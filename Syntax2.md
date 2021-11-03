@@ -2,28 +2,28 @@ _This page is a work in progress._
 
 This page documents syntax specific to kramdown-rfc2629. See [kramdown's markdown syntax guide](http://kramdown.gettalong.org/syntax.html) for generic syntax. 
 
-## Document Metadata
+# Document Metadata
 
 The YAML header contains document metadata that maps to that expected by the [XML format](https://www.rfc-editor.org/rfc/rfc7991.html). This includes:
 
-* `abbrev` (string): Abbreviated variant of the document title ([`abbrev` attribute of `title`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.60.1))
-* `area` (string): The IETF area to which this document relates ([`area` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.4))
-* `author` (hash): Information about a document's author; see below for content model ([`author` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.7))
-* `cat` or `category`: Document category ([`category` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.1))
-* `date` (date): Publication date ([`date` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.17))
-* `docname`: The document filename ([`docName` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.3))
-* `entity` (hash): Additional entity declarations that can be referenced as `{{&entityname}} in the text. 
+* `abbrev` (string): Abbreviated variant of the document title 
+* `area` (string): The IETF area to which this document relates 
+* `author` (hash): Information about a document's author(s); see below for content model 
+* `cat` or `category`: Document category
+* `date` (date): Publication date 
+* `docname`: The document filename 
+* `entity` (hash): XML entity declarations that can be referenced as `{{&entityname}} in the text. 
 * `informative` (hash): Informative references; see below for content model
-* `ipr` (string): Intellectual property status of the document ([`ipr` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.17))
-* `kw` (string): Keyword(s) applicable to the document ([`keyword` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.28))
+* `ipr` (string): Intellectual property status of the document 
+* `kw` (string): Keyword(s) applicable to the document 
 * `normative` (hash): Normative references; see below for content model
-* `number` (string): The RFC number ([`number` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.7))
-* `obsoletes` (string): RFC number(s) or Internet-Draft name(s) that this document will obsolete ([`obsoletes` attribute of `rfc`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.8))
+* `number` (string): The RFC number 
+* `obsoletes` (string): RFC number(s) or Internet-Draft name(s) that this document will obsolete, comma-separated 
 * `pi` (hash or array): Processing instructions to add to the XML. If a hash, names map to values; if an array, all values are "yes".
 * `seriesno`:
-* `title` (string): The document title ([`title` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.60))
-* `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update ([`updates` attribute of `RFCs`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.45.16))
-* `wg` or `workgroup` (string): The Working Group (IETF) or Research Group (IRTF) from which this document originates ([`workgroup` element](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.65))
+* `title` (string): The document title 
+* `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update, comma-separated 
+* `wg` or `workgroup` (string): The Working Group (IETF) or Research Group (IRTF) from which this document originates
 
 For example:
 
@@ -38,10 +38,51 @@ area: General
 wg: gendispatch
 keyword: fabulous
 pi: [toc, tocindent, sort refs, symrefs, strict, compact, inline]
+updates: 1000,1001
 entity:
   SELF: "[RFCXXXX]"
 ~~~
 
-### Authors
+## Authors
 
-### References
+## References
+
+Normative references (in the `normative` and `informative` hashes, respectively) have keys that are used as the short _reference identifier_ ([`anchor` attribute of `reference`](https://www.rfc-editor.org/rfc/rfc7991.html#section-2.40.1)) for the reference within the document, and values that can take many forms.
+
+### Automatic References
+
+Automatic references occur when the reference identifier matches the form used in [xml2rfc.ietf.org](https://xml2rfc.ietf.org/). 
+
+For example,
+
+~~~ yaml
+normative:
+  RFC2119:
+  I-D.ietf-core-block:
+  W3C.REC-xml.xml:
+~~~
+
+### Aliased References
+
+An automatic reference can be aliased so that a different reference identifier is used in the document. For example,
+
+~~~ yaml
+informative:
+  RFC7230: HTTP11
+~~~
+
+Here, both references to RFC7230 and the references section will use `[HTTP11]` as a reference identifier, instead of `[RFC2730]`.
+
+### Full References
+
+When a referenced document is not available in [xml2rfc.ietf.org](https://xml2rfc.ietf.org/), the full reference format can be used. It is a hash with the following possible member:
+
+* `-` (string): An alias for the reference (see above)
+* `ann` (string): An annotation for the reference
+* `author` (hash): The author(s) of the reference; see below for content model
+* `date` (date): The publication date of the reference
+* `format` (hash): The format(s) that the document is available in
+* seriesinfo
+* `target` (string): A URL for the referenced document 
+* `title` (string): The referenced document's title
+
