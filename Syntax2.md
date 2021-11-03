@@ -172,6 +172,21 @@ Markup inside a note section has the same syntax as document content.
 
 ## `middle` -- Document Content
 
+### Links
+
+### Index Entries
+
+### Contact Names
+
+### Source Code
+
+### Comments
+
+### Included Content
+
+### Inline Attributes
+
+
 ## `back` -- Backmatter
 
 Markup inside a back section has the same syntax as document content.
