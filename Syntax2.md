@@ -16,7 +16,7 @@ The very first YAML section has no name, and contains document metadata that map
 
 * `abbrev` (string): Abbreviated variant of the document title 
 * `area` (string): The IETF area to which this document relates 
-* `author` (hash): Information about a document's author(s); see below for content model 
+* `author` (array of hashes): Information about a document's author(s); see below for content model 
 * `cat` or `category`: Document category
 * `date` (date): Publication date 
 * `docname`: The document filename 
@@ -75,10 +75,11 @@ For example:
 
 ~~~ yaml
 author:
-  name: John Doe
-  ins: J. Doe
-  country: Albania
-  uri: https://example.com  
+  -
+    name: John Doe
+    ins: J. Doe
+    country: Albania
+    uri: https://example.com  
 ~~~
 
 ## References
@@ -115,7 +116,7 @@ When a referenced document is not available in [xml2rfc.ietf.org](https://xml2rf
 
 * `-` (string): An alias for the reference (see above)
 * `ann` (string): An annotation for the reference
-* `author` (hash): The author(s) of the reference; see below for content model
+* `author` (array of hashes): The author(s) of the reference; see below for content model
 * `date` (date): The publication date of the reference
 * `format` (hash): The format(s) that the document is available in
 * seriesinfo
