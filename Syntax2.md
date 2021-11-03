@@ -152,7 +152,7 @@ informative:
       This is a long annotation.
 ~~~
 
-## `abstract` -- Abstract
+# `abstract` -- Abstract
 
 The abstract comes after the frontmatter, and is a short section describing the document's purpose.
 
@@ -166,7 +166,7 @@ This document documents how documents should document other documents.
 
 Markup inside an abstract section has the same syntax as document content.
 
-## `note_*` -- Note(s)
+# `note_*` -- Note(s)
 
 One or more additional sections can be created before or after the document content by staring a section header with `note_` and appending what the section's title should become.
 
@@ -183,13 +183,13 @@ This will insert a section titled "Note to Readers" with the content indicated.
 Markup inside a note section has the same syntax as document content.
 
 
-## `middle` -- Document Content
+# `middle` -- Document Content
 
-### References
+## References
 
-### Source Code
+## Source Code
 
-### Index Entries
+## Index Entries
 
 A document index can be created by manually annotating each occurrence of the terms to be indexed, like this:
 
@@ -208,17 +208,17 @@ Alternatively, indices can be automatically created by using the kramdown "abbre
 
 Here, all occurrences of "flux capacitor" in the document will be indexed, and all occurrences of "widget" will be indexed under "Things".
 
-### Contact Names
+## Contact Names
 
-### Links
+## Links
 
-### Comments
+## Comments
 
-### Included Content
+## Included Content
 
-### Inline Attributes
+## Inline Attributes
 
 
-## `back` -- Backmatter
+# `back` -- Backmatter
 
 Markup inside a back section has the same syntax as document content.
