@@ -91,7 +91,7 @@ The values of the references can take three forms: automatic, aliased, or full r
 
 ### Automatic References
 
-Automatic references occur when the reference identifier matches the form used in [xml2rfc.ietf.org](https://xml2rfc.ietf.org/). 
+Automatic references occur when the reference identifier matches the form used in [the xml2rfc citation libraries](https://xml2rfc.ietf.org/). 
 
 For example,
 
@@ -115,7 +115,7 @@ Here, both references to RFC7230 and the references section will use `[HTTP11]` 
 
 ### Full References
 
-When a referenced document is not available in [xml2rfc.ietf.org](https://xml2rfc.ietf.org/), the full reference format can be used. It is a hash with the following possible member:
+When a referenced document is not available in the [xml2rfc citation libraries](https://xml2rfc.ietf.org/), the full reference format can be used. It is a hash with the following possible member:
 
 * `-` (string): An alias for the reference (see above)
 * `ann` (string): An annotation for the reference
@@ -193,7 +193,7 @@ References to external documents can take a few different forms.
 
 ### Direct References
 
-When a referenced document is defined in the front matter, it can be referenced inline using its reference identifier:
+When a referenced document is defined under `normative` or `informative` in the front matter, it can be referenced inline using its reference identifier:
 
 ~~~ markdown
 This is a very pleasing paragraph, but to fully understand it, 
@@ -202,7 +202,49 @@ you need to read the preceding specification {{RFC9999}}.
 
 ### Inline References
 
+Referenced documents in the [xml2rfc citation libraries](https://xml2rfc.ietf.org) can be referenced inline, without including them in the front matter, by using the applicable reference identifier. At least one occurrence of inline references must indicate whether it is normative or informative by prefixing the reference identifier with `!` or `?`, respectively.
+
+For example,
+
+~~~ markdown
+{{!RFC7230}} replaced {{?RFC2616}}, but {{?I-D.ietf-httpbis-semantics}} 
+will eventually replace that. 
+~~~
+
+Inline references can contain section references (see below); e.g.
+
+~~~ markdown
+See {{!Section 1 of RFC7230}}.
+~~~
+
 ### Section References
+
+A pinpoint into a section of the document can be referenced in several ways. In each case, while the keyword is `Section`, it will be transcribed as `Appendix` if the section number begins with a letter. Multiple sections can be referenced with the `Sections` keyword.
+
+
+#### Section x.x of XXXX
+
+~~~ markdown
+{{Section 1.2.3 of RFC1234}}  # Section 1.2.3 of [RFC1234]
+{{Section E.4 of RFC4567}}  # Appendix E.4 of [RFC4567]
+{{Sections 1.2 and 3.4 of RFC1234}}  # Sections 1.2 and 3.4 of [RFC1234]
+~~~
+
+#### XXXX, Section X.X
+
+~~~ markdown
+{{RFC1234, Section 1.2.3}}  # [RFC1234], Section 1.2.3
+{{RFC4567, Section E.4}}  # [RFC4567], Appendix E.4
+{{RFC1234, Sections 1.2 and 3.4}}  # [RFC1234], Sections 1.2 and 3.4
+~~~
+
+#### XXXX (Section X.X)
+
+~~~ markdown
+{{RFC1234 (Section 1.2.3)}}  # [RFC1234] (Section 1.2.3)
+{{RFC4567 (Section E.4)}}  # [RFC1234] (Appendix E.4)
+{{RFC1234 (Sections 1.2 and 3.4)  # [RFC1234] (Sections 1.2 and 3.4)
+~~~
 
 ## Internal References
 
