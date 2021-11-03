@@ -29,6 +29,7 @@ The very first YAML section has no name, and contains document metadata that map
 * `obsoletes` (string): RFC number(s) or Internet-Draft name(s) that this document will obsolete, comma-separated 
 * `pi` (hash or array): Processing instructions to add to the XML. If a hash, names map to values; if an array, all values are "yes".
 * `seriesno`:
+* `smart_quotes` (array): Four entity names or character numbers to use as quotes (left single, right single, left double, right double).
 * `title` (string): The document title 
 * `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update, comma-separated 
 * `wg` or `workgroup` (string): The Working Group (IETF) or Research Group (IRTF) from which this document originates
@@ -172,13 +173,15 @@ Markup inside a note section has the same syntax as document content.
 
 ## `middle` -- Document Content
 
-### Links
+### References
+
+### Source Code
 
 ### Index Entries
 
 ### Contact Names
 
-### Source Code
+### Links
 
 ### Comments
 
