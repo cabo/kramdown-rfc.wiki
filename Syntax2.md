@@ -2,9 +2,17 @@ _This page is a work in progress._
 
 This page documents syntax specific to kramdown-rfc2629. See [kramdown's markdown syntax guide](http://kramdown.gettalong.org/syntax.html) for generic syntax. 
 
-# Document Metadata
+kramdown-rfc2629 documents are markdown documents with multiple sections, each delimited by a new line starting with `---` and followed by a name. 
 
-The YAML header contains document metadata that maps to that expected by the [XML format](https://www.rfc-editor.org/rfc/rfc7991.html). This includes:
+* Frontmatter
+* Abstract
+* Optional Note(s)
+* Document Content
+* Backmatter
+
+# Frontmatter
+
+The very first YAML section has no name, and contains document metadata that maps to that expected by the [XML format](https://www.rfc-editor.org/rfc/rfc7991.html). This includes:
 
 * `abbrev` (string): Abbreviated variant of the document title 
 * `area` (string): The IETF area to which this document relates 
@@ -28,6 +36,7 @@ The YAML header contains document metadata that maps to that expected by the [XM
 For example:
 
 ~~~ yaml
+---
 title: My Amazing Document For Everyone To Read and Enjoy
 abbrev: MyDoc
 docname: draft-wizardsrus-amazing-doc-latest
@@ -44,6 +53,33 @@ entity:
 ~~~
 
 ## Authors
+
+Authors (whether of the document of a reference) are hashes with the following content model:
+
+* `abbrev`: An abbreviation for the organization.
+* `city`: The author's city of residence.
+* `code`: The author's postal code.
+* `country`: The author's country of residence.
+* `email`: The author's e-mail address.
+* `facsimile`: The author's facsimile number.
+* `ins`: The author's abbreviated name -- initial(s), followed by surname. _Required_
+* `name`: The author's full name. _Required_
+* `org`: The author's organization.
+* `phone`: The author's telephone number.
+* `region`: The author's region of residence (e.g., state, province).
+* `role`: The author's role within their organization.
+* `street`: The author's street.
+* `uri`: A URI for the author (e.g., home page).
+
+For example:
+
+~~~ yaml
+author:
+  name: John Doe
+  ins: J. Doe
+  country: Albania
+  uri: https://example.com  
+~~~
 
 ## References
 
@@ -113,3 +149,11 @@ informative:
     ann: >
       This is a long annotation.
 ~~~
+
+## `abstract` -- Abstract
+
+## `note-*` -- Optional Notes
+
+## `middle` -- Document Content
+
+## `back` -- Backmatter
