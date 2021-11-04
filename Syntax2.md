@@ -28,7 +28,7 @@ The very first YAML section has no name, and contains document metadata that map
 * `number` (string): The RFC number 
 * `obsoletes` (string): RFC number(s) or Internet-Draft name(s) that this document will obsolete, comma-separated 
 * `pi` (hash or array): Processing instructions to add to the XML. If a hash, names map to values; if an array, all values are "yes".
-* `seriesno`:
+* `seriesno`: FIXME
 * `smart_quotes` (array): Four entity names or character numbers to use as quotes (left single, right single, left double, right double).
 * `title` (string): The document title 
 * `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update, comma-separated 
@@ -122,7 +122,7 @@ When a referenced document is not available in the [xml2rfc citation libraries](
 * `author` (array of hashes): The author(s) of the reference; see below for content model
 * `date` (date): The publication date of the reference
 * `format` (hash): The format(s) that the document is available in
-* seriesinfo
+* `seriesinfo`: FIXME
 * `target` (string): A URL for the referenced document 
 * `title` (string): The referenced document's title
 
@@ -356,7 +356,43 @@ Note that inclusion will be disabled if the `KRAMDOWN_SAFE` environment variable
 
 ## Inline Attributes
 
+Kramdown's [Inline Attribute Lists](http://kramdown.gettalong.org/syntax.html#inline-attribute-lists) are generally copied to the XML elements created for the content they're attached to. This allows fine control over the generated XML. For example,
+
+~~~~
+~~~ yang
+{::include yang/ietf-voucher-latest.yang}
+~~~
+{: sourcecode-markers="true" sourcecode-name="ietf-voucher@2021-07-02.yang”}
+~~~~
+
+There is some special handling for
+
+* `id`, which is usually translated to `anchor`, so the `#id` syntax can be used in IALs
+* `href`, which is usually translated to `target`; in a link, it is translated to `xref` for internal links and `eref` for external ones; `&xxx;` is converted to an entity reference
+
+There are also some element-specific hacks, such as:
+
+* translating artwork-align etc. on a figure to an align attribute etc. for the artwork in the figure (same for sourcecode-markers and sourcecode-name).
+
+* translating `class` for code blocks into `type` (after removing the `language-` inserted by kramdown)
+
+* an attribute `cols` is translated into `ttcol` attributes for a table
+
+* element content is turned into `title` attributes where needed (with some markup loss)
+
+* codespans are converted to `style="verb"`, em/strong to `emph/strong`
+
 
 # `back` -- Backmatter
+
+Backwater contains the appendices of the document. For example,
+
+~~~ markdown
+--- back
+
+# Acknowledgements 
+
+I'd like the thank the academy...
+~~~
 
 Markup inside a back section has the same syntax as document content.
