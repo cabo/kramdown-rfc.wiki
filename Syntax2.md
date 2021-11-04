@@ -248,7 +248,38 @@ A pinpoint into a section of the document can be referenced in several ways. In 
 
 ## Internal References
 
-## Source Code
+References within a document can be made to anchors defined like this:
+
+~~~ markdown
+
+# The "widget" protocol element {#widget}
+
+...
+
+# The "foo" protocol element {#foo}
+
+Foo is a widget ({{widget}}) that...
+~~~
+
+## Source Code and Artwork
+
+Sourcecode and artwork elements are both generated with the code block syntax. For example:
+
+~~~~
+~~~
+Here is my example!
+~~~
+~~~~
+
+Just as in markdown, the language can be indicated:
+
+~~~~
+~~~ xml
+<thing></thing>
+~~~
+~~~~
+
+FIXME: document when `sourcecode` vs `artwork` is generated.
 
 ## Index Entries
 
@@ -271,11 +302,57 @@ Here, all occurrences of "flux capacitor" in the document will be indexed, and a
 
 ## Contact Names
 
-## Links
+The XML format only allows non-ASCII characters inside the `<contact>` element, and is accommodated in markdown using the `{{{}}}` syntax. For example,
+
+~~~ markdown
+{{{Jürgen Möllemann}}} and 
+{{{トヨタ自動車株式会社}{Toyota Jidosha}}}
+~~~
+
+create contact elements with fullname and optionally asciiFullname attributes:
+
+~~~ xml
+<contact fullname="Jürgen Möllemann"/> and 
+<contact fullname="トヨタ自動車株式会社" asciiFullname="Toyota Jidosha"/></t>
+
+(The transliteration of the second example is somewhat wrong, but we don’t have latinFullname, just asciiFullname; this will need to be fixed in the course of the upcoming beyond-ASCII renovation of RFCXMLv3.)
+
+Note that with the current XML2RFC implementation of RFCXMLv3 there is no need to input asciiFullnames for fullnames that are using Latin characters only.
 
 ## Comments
 
+Editorial comments (`cref`s in the XML) can be created using the markdown syntax:
+
+~~~ markdown
+This is a questionable paragraph. [^1]{: source="joe"}
+
+...
+
+[^1]: So why not delete it?
+~~~
+
+If there are many comments with the same author, the syntax can be simplified with an [Attribute List Definition](http://kramdown.gettalong.org/syntax.html#attribute-list-definitions):
+
+~~~ markdown
+{:joe: source="joe"}
+
+This is a questionable paragraph. [^1]{:joe}
+
+...
+
+[^1]: So why not delete it?
+~~~
+
 ## Included Content
+
+External file contents can be included; for example:
+
+~~~ markdown
+{::include ../traces/trace-1.out}
+~~~
+
+Note that inclusion will be disabled if the `KRAMDOWN_SAFE` environment variable is set.
+
 
 ## Inline Attributes
 
