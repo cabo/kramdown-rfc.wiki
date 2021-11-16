@@ -68,7 +68,7 @@ Authors (whether of the document of a reference) are hashes with the following c
 * `org`: The author's organization.
 * `phone`: The author's telephone number.
 * `region`: The author's region of residence (e.g., state, province).
-* `role`: The author's role within their organization.
+* `role`: Set to `editor` if the author is an editor.
 * `street`: The author's street.
 * `uri`: A URI for the author (e.g., home page).
 
