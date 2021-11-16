@@ -4,13 +4,13 @@ This page documents syntax specific to kramdown-rfc2629. See [kramdown's markdow
 
 kramdown-rfc2629 documents are markdown documents with multiple sections, each delimited by a new line starting with `---` and followed by a name. The possible sections are:
 
-* Frontmatter - _required_
+* Structured Information - _required_
 * Abstract - _required_
 * Note(s) - _optional_
 * Main document - _required_
 * Appendices - _optional_
 
-# Frontmatter
+# Structured Information
 
 The very first YAML section has no name, and contains document metadata that maps to that expected by the [XML format](https://www.rfc-editor.org/rfc/rfc7991.html). This includes:
 
@@ -87,7 +87,7 @@ author:
 
 The details of references used in the document are normally held in the `normative` and `informative` hashes, with each key of these hashes being used as the short _reference identifier_ for the reference within the document.
 
-The values of the references can take three forms: automatic, aliased, or full references, depending on your needs. Note that it is not necessary to list references in the front matter if they are fully-defined inline.
+The values of the references can take three forms: automatic, aliased, or full references, depending on your needs. Note that it is not necessary to list references in the structured information if they are fully-defined inline.
 
 ### Automatic References
 
@@ -156,7 +156,7 @@ informative:
 
 # `abstract` -- Abstract
 
-The abstract comes after the frontmatter, and is a short section describing the document's purpose.
+The abstract comes after the structured information, and is a short section describing the document's purpose.
 
 For example,
 
@@ -193,7 +193,7 @@ References to external documents can take a few different forms.
 
 ### Direct References
 
-When a referenced document is defined under `normative` or `informative` in the front matter, it can be referenced inline using its reference identifier:
+When a referenced document is defined under `normative` or `informative` in the structured information, it can be referenced inline using its reference identifier:
 
 ~~~ markdown
 This is a very pleasing paragraph, but to fully understand it, 
@@ -202,7 +202,7 @@ you need to read the preceding specification {{RFC9999}}.
 
 ### Inline References
 
-Referenced documents in the [xml2rfc citation libraries](https://xml2rfc.ietf.org) can be referenced inline, without including them in the front matter, by using the applicable reference identifier. At least one occurrence of inline references must indicate whether it is normative or informative by prefixing the reference identifier with `!` or `?`, respectively.
+Referenced documents in the [xml2rfc citation libraries](https://xml2rfc.ietf.org) can be referenced inline, without including them in the structured information, by using the applicable reference identifier. At least one occurrence of inline references must indicate whether it is normative or informative by prefixing the reference identifier with `!` or `?`, respectively.
 
 For example,
 
