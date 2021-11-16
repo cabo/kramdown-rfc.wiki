@@ -63,7 +63,7 @@ Authors (whether of the document of a reference) are hashes with the following c
 * `country`: The author's country of residence.
 * `email`: The author's e-mail address.
 * `facsimile`: The author's facsimile number.
-* `ins`: The author's abbreviated name -- initial(s), followed by surname. _Required_
+* `ins`: The author's abbreviated name -- initial(s), followed by surname. _Only necessary for complex structures_
 * `name`: The author's full name. _Required_
 * `org`: The author's organization.
 * `phone`: The author's telephone number.
@@ -100,6 +100,8 @@ normative:
   RFC2119:
   I-D.ietf-core-block:
   W3C.REC-xml.xml:
+  BCP190:
+  STD0094:
 ~~~
 
 ### Aliased References
@@ -211,6 +213,8 @@ For example,
 will eventually replace that. 
 ~~~
 
+Here, RFC7230 will be a normative reference, and RFC2616 and the semantics draft will be informative.
+
 Inline references can contain section references (see below); e.g.
 
 ~~~ markdown
@@ -228,6 +232,7 @@ A pinpoint into a section of the document can be referenced in several ways. In 
 {{Section 1.2.3 of RFC1234}}  # Section 1.2.3 of [RFC1234]
 {{Section E.4 of RFC4567}}  # Appendix E.4 of [RFC4567]
 {{Sections 1.2 and 3.4 of RFC1234}}  # Sections 1.2 and 3.4 of [RFC1234]
+{{Sections 1 (Introduction), 2 (The Style of Data Structure Specification), and 3 (Syntax) and Appendices B (ABNF) and G (Extended Diagnostic Notation) of !RFC8610 (CDDL)}}.
 ~~~
 
 #### XXXX, Section X.X
@@ -245,6 +250,24 @@ A pinpoint into a section of the document can be referenced in several ways. In 
 {{RFC4567 (Section E.4)}}  # [RFC1234] (Appendix E.4)
 {{RFC1234 (Sections 1.2 and 3.4)  # [RFC1234] (Sections 1.2 and 3.4)
 ~~~
+
+## De-Aliased References
+
+Sometimes, it may be desirable to use an alias only for authoring convenience; for example, when a reference is used in many places throughout the document but might change. In these cases, the reference can be preceded with `-` to indicate that the alias should _not_ be used:
+
+For example:
+
+~~~ markdown
+---
+normative:
+  RFC8610: cddl
+
+--- middle
+See {{-cddl}} for more information.
+~~~
+
+Here, the resulting reference will render as `[RFC8610]`.
+
 
 ## Internal References
 
