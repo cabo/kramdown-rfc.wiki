@@ -332,13 +332,13 @@ Note that with the current XML2RFC implementation of RFCXMLv3 there is no need t
 
 Editorial comments (`cref`s in the XML) can be created using the markdown syntax:
 
-~~~ markdown
+~~~~ markdown
 This is a questionable paragraph. [^1]{: source="joe"}
 
 ...
 
 [^1]: So why not delete it?
-~~~
+~~~~
 
 If there are many comments with the same author, the syntax can be simplified with an [Attribute List Definition](http://kramdown.gettalong.org/syntax.html#attribute-list-definitions):
 
