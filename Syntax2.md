@@ -41,7 +41,7 @@ For example:
 title: My Amazing Document For Everyone To Read and Enjoy
 abbrev: MyDoc
 docname: draft-wizardsrus-amazing-doc-latest
-date: {DATE}
+date: 2021-10-05
 category: info
 ipr: trust200902
 area: General
