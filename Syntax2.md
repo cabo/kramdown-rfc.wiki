@@ -305,8 +305,19 @@ Just as in markdown, the language can be indicated:
 ~~~
 ~~~~
 
-FIXME: document when `sourcecode` vs `artwork` is generated.
+Many of these languages are used for actual *sourcecode*, such as
+programs, messages, data format examples.  
 
+The RFC editor has a set of [preferred "sourcecode
+types"][sourcecode-types] (languages for sourcecode).
+
+[sourcecode-types]: https://www.rfc-editor.org/materials/sourcecode-types.txt
+
+You can use the language names `ascii-art` `binary-art` `call-flow`
+`hex-dump` and `svg`, as well as the absence of a language name, to
+trigger the generation of an `artwork` element; all other language
+names trigger the generation of a `sourcecode` element.
+(If this needs to be overridden, use `gi` in an [IAL](#IAL).)
 
 ## Boilerplate
 
@@ -390,7 +401,7 @@ External file contents can be included; for example:
 Note that inclusion will be disabled if the `KRAMDOWN_SAFE` environment variable is set.
 
 
-## Inline Attributes
+## Inline Attributes {#IAL}
 
 Kramdown's [Inline Attribute Lists](http://kramdown.gettalong.org/syntax.html#inline-attribute-lists) are generally copied to the XML elements created for the content they're attached to. This allows fine control over the generated XML. For example,
 
