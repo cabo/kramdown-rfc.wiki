@@ -251,7 +251,7 @@ A pinpoint into a section of the document can be referenced in several ways. In 
 {{RFC1234 (Sections 1.2 and 3.4)  # [RFC1234] (Sections 1.2 and 3.4)
 ~~~
 
-## De-Aliased References
+### De-Aliased References
 
 Sometimes, it may be desirable to use an alias only for authoring convenience; for example, when a reference is used in many places throughout the document but might change. In these cases, the reference can be preceded with `-` to indicate that the alias should _not_ be used:
 
