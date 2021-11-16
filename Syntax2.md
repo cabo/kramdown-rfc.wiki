@@ -281,6 +281,15 @@ Just as in markdown, the language can be indicated:
 
 FIXME: document when `sourcecode` vs `artwork` is generated.
 
+
+## Boilerplate
+
+You can insert the standard RFC2119 boilerplate with this:
+
+~~~ markdown
+{::boilerplate bcp14-tagged}
+~~~
+
 ## Index Entries
 
 A document index can be created by manually annotating each occurrence of the terms to be indexed, like this:
