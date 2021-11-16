@@ -323,6 +323,7 @@ create contact elements with fullname and optionally asciiFullname attributes:
 ~~~ xml
 <contact fullname="Jürgen Möllemann"/> and 
 <contact fullname="トヨタ自動車株式会社" asciiFullname="Toyota Jidosha"/></t>
+~~~
 
 (The transliteration of the second example is somewhat wrong, but we don’t have latinFullname, just asciiFullname; this will need to be fixed in the course of the upcoming beyond-ASCII renovation of RFCXMLv3.)
 
@@ -332,13 +333,13 @@ Note that with the current XML2RFC implementation of RFCXMLv3 there is no need t
 
 Editorial comments (`cref`s in the XML) can be created using the markdown syntax:
 
-~~~~ markdown
+~~~ markdown
 This is a questionable paragraph. [^1]{: source="joe"}
 
 ...
 
 [^1]: So why not delete it?
-~~~~
+~~~
 
 If there are many comments with the same author, the syntax can be simplified with an [Attribute List Definition](http://kramdown.gettalong.org/syntax.html#attribute-list-definitions):
 
