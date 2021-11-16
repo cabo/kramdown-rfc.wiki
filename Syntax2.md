@@ -28,7 +28,7 @@ The very first YAML section has no name, and contains document metadata that map
 * `number` (string): The RFC number 
 * `obsoletes` (string): RFC number(s) or Internet-Draft name(s) that this document will obsolete, comma-separated 
 * `pi` (hash or array): Processing instructions to add to the XML. If a hash, names map to values; if an array, all values are "yes".
-* `seriesno`: FIXME
+* `seriesno`: (Deprecated.)
 * `smart_quotes` (array): Four entity names or character numbers to use as quotes (left single, right single, left double, right double).
 * `title` (string): The document title 
 * `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update, comma-separated 
@@ -120,11 +120,14 @@ Here, both references to RFC7230 and the references section will use `[HTTP11]` 
 When a referenced document is not available in the [xml2rfc citation libraries](https://xml2rfc.ietf.org/), the full reference format can be used. It is a hash with the following possible member:
 
 * `-` (string): An alias for the reference (see above)
-* `ann` (string): An annotation for the reference
+* `ann` (string): An annotation for the reference; shown after the generated reference text
 * `author` (array of hashes): The author(s) of the reference; see below for content model
 * `date` (date): The publication date of the reference
 * `format` (hash): The format(s) that the document is available in
-* `seriesinfo`: FIXME
+* `refcontent` or `rc` (string): Text that should appear between the
+  title and the date of a reference (an RFCXMLv3 addition)
+* `seriesinfo` (hash): Intended for series information such as ISBN,
+  DOI, RFC number.  Sometimes abused in place of `refcontent`
 * `target` (string): A URL for the referenced document 
 * `title` (string): The referenced document's title
 
