@@ -7,8 +7,8 @@ kramdown-rfc2629 documents are markdown documents with multiple sections, each d
 * Frontmatter - _required_
 * Abstract - _required_
 * Note(s) - _optional_
-* Document Content - _required_
-* Backmatter - _optional_
+* Main document - _required_
+* Appendices - _optional_
 
 # Frontmatter
 
@@ -166,7 +166,7 @@ For example,
 This document documents how documents should document other documents.
 ~~~
 
-Markup inside an abstract section has the same syntax as document content.
+Markup inside an abstract section has the same syntax as the main document.
 
 # `note_*` -- Note(s)
 
@@ -185,7 +185,7 @@ This will insert a section titled "Note to Readers" with the content indicated.
 Markup inside a note section has the same syntax as document content.
 
 
-# `middle` -- Document Content
+# `middle` -- Main Document
 
 ## External References
 
@@ -392,7 +392,7 @@ There are also some element-specific hacks, such as:
 * codespans are converted to `style="verb"`, em/strong to `emph/strong`
 
 
-# `back` -- Backmatter
+# `back` -- Appendices
 
 Backwater contains the appendices of the document. For example,
 
@@ -404,4 +404,4 @@ Backwater contains the appendices of the document. For example,
 I'd like the thank the academy...
 ~~~
 
-Markup inside a back section has the same syntax as document content.
+Markup inside a back section has the same syntax as the main document.
