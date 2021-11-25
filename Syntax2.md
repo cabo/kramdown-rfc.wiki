@@ -32,6 +32,7 @@ The very first YAML section has no name, and contains document metadata that map
 * `smart_quotes` (array): Four entity names or character numbers to use as quotes (left single, right single, left double, right double).
 * `title` (string): The document title 
 * `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update, comma-separated 
+* `venue` (hash): Information about where the draft is discussed; see below for content model
 * `wg` or `workgroup` (string): The Working Group (IETF) or Research Group (IRTF) from which this document originates
 
 For example:
@@ -158,6 +159,19 @@ informative:
     ann: >
       This is a long annotation.
 ~~~
+
+### Venue
+
+The contents of the `venue` hash are used to automatically generate a note section (see below) detailing where and how the draft can be discussed. It can contain the following members:
+
+* `arch`: A URL for the mailing list archive.
+* `github`: identifier for the relevant GitHub repository; e.g., "httpwg/http-extensions"
+* `group`: The name of the group responsible for the draft; e.g., "HTTP", "General Area Dispatch"
+* `home`: A URL for more information.
+* `mail`: The e-mail address for the draft's discussion list.
+* `repo`: A URL for the draft's repository.
+* `type`: The type of group; e.g., "Working Group", "Research Group". If not given, will be inferred from the e-mail address.
+
 
 # `abstract` -- Abstract
 
