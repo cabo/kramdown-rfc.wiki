@@ -160,7 +160,7 @@ informative:
       This is a long annotation.
 ~~~
 
-### Venue
+## Venue
 
 The contents of the `venue` hash are used to automatically generate a note section (see below) detailing where and how the draft can be discussed. It can contain the following members:
 
