@@ -141,6 +141,26 @@ art form (using the _tex2mail_ tool, if available).  This is probably
 useful only for a minority of applications.  There is also no way to
 do embedded math (i.e., within a paragraph).
 
+### Normative Terms (BCP14 / RFC2119 / RFC8174)
+
+The preamble of normative terms like MAY and MUST can be included with the directive:
+
+~~~
+{::boilerplate bcp14-tagged}
+~~~
+
+This adds the following text from the BCP to the output:
+
+~~~
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here.
+~~~
+
+This version also wraps all occurrences of the normative terms in semantic tags understood by the xml2rfc processor. To insert the boilerplate text but skip the additional tagging, use the following directive:
+
+~~~
+{::boilerplate bcp14-tagged}
+~~~
+
 ### Abbreviations ➔ automatic irefs
 
 A kramdown mapping from an abbreviation to a full phrase is instead
@@ -148,10 +168,10 @@ used to automatically create index entries.
 
 ~~~
 *[IANA]:
-*[MUST]: BCP19
-*[MAY]: BCP19
-*[MUST NOT]: BCP19
-*[SHALL]: BCP19
+*[MUST]: BCP14
+*[MAY]: BCP14
+*[MUST NOT]: BCP14
+*[SHALL]: BCP14
 *[CBOR]: (((Object Representation, Concise Binary))) (((CBOR)))
 ~~~
 
