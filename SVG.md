@@ -179,6 +179,53 @@ Lars Eggert has created an updated version of asciiTeX:
 Installation instructions can be gleaned from
 <https://github.com/martinthomson/i-d-template/blob/main/docker/math/Dockerfile>
 
+### protocol
+
+`protocol` is a relatively obscure tool for creating ascii art  box
+diagrams of protocol encodings, documented at <http://www.luismg.com/protocol/>
+and installable from <https://github.com/luismartingarcia/protocol>.
+
+This tool requires manual installation from its `setup.py`;
+note that this is different from what you get with `pip3 install
+protocol`.
+
+It can be used standalone, e.g. in
+
+~~~~~~
+~~~ protocol
+Source:16
+Reserved:40
+TTL:8
+~~~
+~~~~~~
+
+to create the equivalent of
+
+~~~~~~~
+~~~~
+ 0                   1                   2                   3
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+|             Source            |                               |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+               +-+-+-+-+-+-+-+-+
+|                    Reserved                   |      TTL      |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+~~~~
+~~~~~~
+
+or in combination with `goat` or `aasvg` as in
+
+~~~~~~
+~~~ protocol-aasvg
+Source:16
+Reserved:40
+TTL:8
+~~~
+{: artwork-svg-options="--spaces=2"}
+~~~~~~
+
+to create conventional ascii art box diagrams for text rendering in
+conjunction with SVG for the HTML rendering.
 
 <!--  LocalWords:  plantuml Homebrew RFCXML svgcheck Gantt SVG
  -->
