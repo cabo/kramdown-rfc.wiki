@@ -227,6 +227,20 @@ TTL:8
 to create conventional ascii art box diagrams for text rendering in
 conjunction with SVG for the HTML rendering.
 
+The previous example also shows how to provide command line options to
+the SVG-creating tool.  An analogous example for providing command
+line options to the plaintext-creating tool (here: 16 bits per row, no
+bit numbers):
+
+~~~~~~
+~~~ protocol-aasvg
+Source:16
+Reserved:40
+TTL:8
+~~~
+{: artwork-txt-options="-b 16 -n"}
+~~~~~~
+
 <!--  LocalWords:  plantuml Homebrew RFCXML svgcheck Gantt SVG
  -->
 <!--  LocalWords:  executables kramdown
