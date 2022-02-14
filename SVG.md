@@ -13,9 +13,23 @@ additions for Debian, Ubuntu etc. welcome.)
 For now, it is safe to assume that these additional tools are not
 available on the kramdown-rfc web service offered by the tools team.
 Most of them can be made to work with GitHub Actions, including via
-Martin Thomson's [I-D-template][] distribution.
+Martin Thomson's [I-D-template][] distribution.  When using this
+template on github, just add an `m` to:
+
+```
+uses: martinthomson/i-d-template@v1
+```
+
+yielding:
+
+```
+uses: martinthomson/i-d-template@v1m
+```
+
+in `.github/workflows/ghpages.yml` (`v1m` stands for [Mega-image][]).
 
 [I-D-template]: https://github.com/martinthomson/i-d-template
+[Mega-image]: https://github.com/martinthomson/i-d-template/blob/main/doc/LINTING.md#using-the-mega-image-in-ci
 
 ## Overview
 
