@@ -28,7 +28,8 @@ The very first YAML section has no name, and contains document metadata that map
 * `number` (string): The RFC number 
 * `obsoletes` (string): RFC number(s) or Internet-Draft name(s) that this document will obsolete, comma-separated 
 * `pi` (hash or array): Processing instructions to add to the XML. If a hash, names map to values; if an array, all values are "yes".
-* `seriesno`: (Deprecated.)
+* `seriesno`: (Deprecated.  Translated to the seriesInfo value by the
+  xml2rfc v2v3 converter.)
 * `smart_quotes` (array): Four entity names or character numbers to use as quotes (left single, right single, left double, right double).
 * `title` (string): The document title 
 * `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update, comma-separated 
