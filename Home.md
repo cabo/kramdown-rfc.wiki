@@ -2,6 +2,8 @@ This wiki will contain some development documents in the process of updating to 
 
 [Syntax](https://github.com/cabo/kramdown-rfc2629/wiki/Syntax)
 
+[A more educational take at the syntax (thanks, Mark Nottingham!)](https://github.com/cabo/kramdown-rfc2629/wiki/Syntax2)
+
 [Pitfalls](https://github.com/cabo/kramdown-rfc2629/wiki/Pitfalls)
 
 [Working with SVG graphics](https://github.com/cabo/kramdown-rfc2629/wiki/SVG)
