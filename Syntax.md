@@ -49,6 +49,20 @@ touch the entire document, they can be given a kramdown-internal
 symbolic name in the YAML, which is then referenced as `{{-name}}`.
 (1.0.29 adds support for adding alias names to other biblio references.)
 
+An internal reference is normally rendered by xml2rfc with the word
+Section/Appendix/Figure/Table and the section/item number ([format=default][format]).
+There are shortcuts for setting the format to other values:
+
+* `{{<target}}` for `<xref target="target" format="counter"/>`, i.e.,
+  section number only.  This is useful in combinations such as
+  `...discussed in Sections {{<intro}} and {{<extro}}...`.
+* `{{<<target}}` for `<xref target="target" format="title”/>`, i.e., the
+  title of the referenced section.  This can be used if adding the
+  section title to the reference is helpful, e.g., `... discussed in {{extro}},
+  {{<<extro}}.`, or of course on its own.
+
+[format]: https://xml2rfc.tools.ietf.org/xml2rfc-doc.html#section-2.74.1
+
 ### ((())) syntax (index entries)
 
 Markdown does not have syntax for index entries.  kramdown-rfc
