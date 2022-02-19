@@ -239,17 +239,17 @@ The canonical way to include YANG as sourcecode is:
 
 The following ALDs are predefined:
 
-| ALD name    | ALD value                 |
-|-------------|---------------------------|
-| quote       | gi="blockquote"           |
-| aside       | gi="aside"                |
-| markers     | sourcecode-markers="true" |
-| unnumbered  | numbered="false"          |
-| vspace      | vspace="0"                |
-| removeinrfc | removeinrfc="true"        |
-| notoc       | toc="exclude"             |
-| compact     | spacing="compact"         |
-| noabbrev    | noabbrev="true"           |
+| ALD name    | ALD value                 | Usage                                                |
+|-------------|---------------------------|------------------------------------------------------|
+| unnumbered  | numbered="false"          | section: do not number (e.g., acknowledgements)      |
+| removeinrfc | removeinrfc="true"        | section: remove in RFC                               |
+| notoc       | toc="exclude"             | section: do not include in table of contents         |
+| quote       | gi="blockquote"           | block quote: turn into `<blockquote>`                |
+| aside       | gi="aside"                | block quote: turn into `<aside>`                     |
+| markers     | sourcecode-markers="true" | code block: use `<CODE BEGINS/ENDS>`                 |
+| vspace      | vspace="0"                | definition list (break after term)                   |
+| compact     | spacing="compact"         | list (definition/numbered/unnumbered)                |
+| noabbrev    | noabbrev="true"           | suppress abbrev processing for a paragraph or a span |
 
 For instance, a proper blockquote can be notated:
 
