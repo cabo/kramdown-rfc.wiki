@@ -237,6 +237,29 @@ The canonical way to include YANG as sourcecode is:
     ~~~~
     {: sourcecode-markers="true" sourcecode-name="ietf-voucher@2021-07-02.yang”}
 
+The following ALDs are predefined:
+
+| ALD name    | ALD value                 |
+|-------------|---------------------------|
+| quote       | gi="blockquote"           |
+| aside       | gi="aside"                |
+| markers     | sourcecode-markers="true" |
+| unnumbered  | numbered="false"          |
+| vspace      | vspace="0"                |
+| removeinrfc | removeinrfc="true"        |
+| notoc       | toc="exclude"             |
+| compact     | spacing="compact"         |
+| noabbrev    | noabbrev="true"           |
+
+For instance, a proper blockquote can be notated:
+
+    {:quote}
+    > The future is already here, it is just not evenly distributed.
+
+Similar for an aside:
+
+    {:aside}
+    > The correct unit for bitrate is bit/s, not bps.
 
 ## The YAML header
 
