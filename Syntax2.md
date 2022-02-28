@@ -55,7 +55,7 @@ entity:
   SELF: "[RFCXXXX]"
 ~~~
 
-## Authors
+## Authors, Contributors
 
 Authors (whether of the document of a reference) are hashes with the following content model:
 
