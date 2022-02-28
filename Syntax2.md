@@ -85,6 +85,32 @@ author:
     uri: https://example.com  
 ~~~
 
+In the YAML describing the document's authors, a similarly shaped
+contributors section can be added.  To indicate the specific
+contribution of a contributor, the attribute `contribution` can be
+added.
+
+~~~ yaml
+author:
+ - name: Carsten Bormann
+   org: Universität Bremen TZI
+   email: cabo@tzi.org
+contributor:
+ - name: Peter Occil
+   email: poccil14 at gmail dot com
+   contribution: |
+     Peter Occil registered tags 30, 264, 265, 268–270
+     ({{advanced-arithmetic}}), 38, 257, 266 and 267
+     ({{domain-specific}}), and contributed much of the text about
+     these tags in this document.
+ - name: Jane Doe
+   ...
+~~~
+
+Note how the YAML syntax of using a single vertical bar (`|`) followed
+by indented text content eases the addition of the markdown content in the
+contribution text.
+
 ## References
 
 The details of references used in the document are normally held in the `normative` and `informative` hashes, with each key of these hashes being used as the short _reference identifier_ for the reference within the document.
