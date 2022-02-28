@@ -146,7 +146,38 @@ Another questionable paragraph.[^1]{: source="observer"}
 [^2]: are we sure about this?
 ~~~
 
-[crefs]: http://tools.ietf.org/html/rfc7749#section-2.12
+The IALs can also be attached to the markdown footnote instead to the
+footnote reference:
+
+~~~
+Another questionable paragraph.[^1]
+
+[^1]: so why not delete it
+{: source="observer"}
+
+<!-- taking the noise out into an ALD: -->
+
+{:cabo: source="cabo"}
+
+(This section to be removed by the RFC editor.)[^2]
+
+[^2]: are we sure about this?
+{:cabo}
+~~~
+
+[crefs]: https://xml2rfc.tools.ietf.org/xml2rfc-doc.html#name-cref-2
+
+Please take note of the syntax of kramdown [footnotes][] (emphasis and redactions mine):
+
+* The footnote name in square brackets, optionally indented up to three spaces,
+* then a colon and one or more optional spaces,
+* then the text of the footnote
+* and optionally more text on the following lines **which have to
+follow the syntax for standard code blocks (the leading four spaces
+are naturally stripped from the text)**
+* (my addition): and optionally an IAL on the next line.
+
+[footnotes]: https://kramdown.gettalong.org/syntax.html#footnotes
 
 ### Math handling
 
