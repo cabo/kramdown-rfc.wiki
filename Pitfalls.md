@@ -36,6 +36,35 @@ list:
 \- others say that, too!
 ~~~
 
+## Not letting your IALs snuggle up
+
+IALs (inline attribute lists) are used to convey attributes that
+xml2rfc needs but that are not provided by basic markdown.
+E.g., the title for some sourcecode:
+
+~~~~ markdown
+     a = 1;
+     b = 2
+{: title="Assigning to two variables"}
+~~~~
+
+Trailing IALs usually need to immediately follow the construct they are
+providing attributes to, on a new line.  This **doesn't** work:
+
+~~~~ markdown
+     a = 1;
+     b = 2
+
+{: title="Assigning to two variables"}
+~~~~
+
+Such a "loose" IAL will now be assigned to the next item following.
+If that is a section heading, the section will have two titles, which
+will be too much for xml2rfc; more generally, the attributes will land
+on elements that didn't expect them and you will get cryptic messages.
+
+Remember: trailing IALs want to snuggle up.
+
 ## Reference Pitfalls
 
 kramdown-rfc provides a highly automated mechanism for including
