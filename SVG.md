@@ -97,6 +97,16 @@ Set the executable lookup path in the environment (`$PATH`) to include the golan
 
 `ln -s $(brew --prefix)/.gocode/bin/goat $(brew --prefix)/bin/goat`
 
+#### aasvg
+
+A drop-in goat replacement that provides a more natural character
+spacing and may be easier to install has been provided by Martin
+Thomson.
+
+`npm install -g aasvg`
+
+More about aasvg: https://github.com/martinthomson/aasvg
+
 #### ditaa
 
 Somewhat heavyweight, Java-based tool that used to be quite popular.
