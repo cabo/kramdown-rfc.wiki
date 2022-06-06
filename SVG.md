@@ -107,6 +107,16 @@ Thomson.
 
 More about aasvg: https://github.com/martinthomson/aasvg
 
+Two nice examples:
+
+https://thomas-fossati.github.io/draft-psa-token/draft-tschofenig-rats-psa-token.html#figure-1
+https://thomas-fossati.github.io/draft-psa-token/draft-tschofenig-rats-psa-token.html#figure-2
+from:
+https://raw.githubusercontent.com/thomas-fossati/draft-psa-token/master/draft-tschofenig-rats-psa-token.md
+(search for aasvg)
+in:
+https://github.com/thomas-fossati/draft-psa-token/
+
 #### ditaa
 
 Somewhat heavyweight, Java-based tool that used to be quite popular.
