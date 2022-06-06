@@ -110,8 +110,16 @@ More about aasvg: https://github.com/martinthomson/aasvg
 Two nice examples:
 
 https://thomas-fossati.github.io/draft-psa-token/draft-tschofenig-rats-psa-token.html#figure-1
+from
+https://github.com/thomas-fossati/draft-psa-token/blob/master/art/psa-attester.ascii-art
+
+and
+
 https://thomas-fossati.github.io/draft-psa-token/draft-tschofenig-rats-psa-token.html#figure-2
-from:
+from
+https://github.com/thomas-fossati/draft-psa-token/blob/master/art/psa-lifecycle.ascii-art
+
+generated from:
 https://raw.githubusercontent.com/thomas-fossati/draft-psa-token/master/draft-tschofenig-rats-psa-token.md
 (search for aasvg)
 in:
