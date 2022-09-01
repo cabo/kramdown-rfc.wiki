@@ -104,3 +104,7 @@ RFC 8585:
     May 2019. (Format: TXT, HTML) (Status: INFORMATIONAL) (DOI:
     10.17487/RFC8585)
 ``` 
+
+# Further reading
+
+Please read [Falsehoods Programmers Believe About Names](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/) if you need more input about the difficulties in handling human names in programs.
