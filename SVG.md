@@ -48,6 +48,7 @@ plaintext rendition (e.g., `plantuml-utxt`).
 [tex2svg]: https://github.com/mathjax/MathJax-demos-node/blob/master/direct/tex2svg
 [asciitex]: http://asciitex.sourceforge.net/
 [asciiTeX-eggert]: https://github.com/larseggert/asciiTeX
+[utftex]: https://github.com/bartp5/libtexprintf
 
 As calling the external processes does take some time, kramdown-rfc
 caches the results (at the same place where references are cached,
@@ -84,7 +85,7 @@ document and tool authors.
 
 ### "ASCII art" to SVG
 
-[goat][], [ditaa][]: ASCII (plaintext) art to SVG figure conversion
+[goat][]➔[aasvg][], [ditaa][]: ASCII (plaintext) art to SVG figure conversion
 
 #### goat
 
@@ -99,13 +100,13 @@ Set the executable lookup path in the environment (`$PATH`) to include the golan
 
 #### aasvg
 
-A drop-in goat replacement that provides a more natural character
-spacing and may be easier to install has been provided by Martin
+[aasvg][] is a drop-in goat replacement that provides a more natural character
+spacing and may be easier to install that has been provided by Martin
 Thomson.
 
 `npm install -g aasvg`
 
-More about aasvg: https://github.com/martinthomson/aasvg
+[aasvg]: https://github.com/martinthomson/aasvg
 
 Two nice examples:
 
@@ -196,14 +197,12 @@ RFCXML integration via svgcheck does not work very well yet.
 
 ### math
 
-* math: display math using [tex2svg][] for HTML/PDF and [asciitex][]
-  (fork: [asciiTeX][asciiTeX-eggert]) for plaintext
+* math: display math using [tex2svg][] for HTML/PDF and [utftex][]
+for plaintext
 
 `npm install -g tex2svg`
-
-`brew install asciitex`
 \\
-(but see below)
+`brew install utftex`
 
 ## Related tools
 
@@ -213,7 +212,28 @@ the moment, in others the SVG tool has its own plaintext mode (e.g., plantuml).
 In some cases, additional tools need to be installed to get the
 text/plain output.
 
+### utftex (for `math`)
+
+[utftex][] (internally based on libtexprintf) can provide plain text
+(UTF-8) representations of many formulae.
+
+Install via (in preparation, PR to be merged):
+
+`brew install utftex`
+
+Alternatively,
+installation instructions can be gleaned from
+<https://github.com/martinthomson/i-d-template/blob/main/docker/math/Dockerfile>
+
+As a fallback if utftex is not available, kramdown-rfc can use
+[asciitex][] (fork: [asciiTeX][asciiTeX-eggert]), see below.
+
 ### asciiTeX (for `math`)
+
+Before 1.6.22, and still as a fallback when utftex is not available,
+kramdown-rfc can use asciiTeX for plaintext representation of formulae.
+
+`brew install asciitex`
 
 Lars Eggert has created an updated version of asciiTeX:
 <https://github.com/larseggert/asciiTeX>
