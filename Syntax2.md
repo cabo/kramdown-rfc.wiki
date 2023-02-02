@@ -386,6 +386,15 @@ Alternatively, indices can be automatically created by using the kramdown "abbre
 ~~~
 
 Here, all occurrences of "flux capacitor" in the document will be indexed, and all occurrences of "widget" will be indexed under "Things".
+You can cause these indexed terms to link to an anchor in the document as follows:
+
+~~~ markdown
+*[protocol]: #
+*[protocol data unit]: #pdu
+~~~
+
+Here, all occurrences of "protocol" will be indexed and linked to the "protocol" anchor;
+all occurrences of "protocol data unit" will be indexed and linked to the "pdu" anchor.
 
 ## Contact Names
 
