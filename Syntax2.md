@@ -338,13 +338,15 @@ Here is my example!
 ~~~
 ~~~~
 
-Just as in markdown, the language can be indicated:
+Just as in markdown, the language can be [indicated][locb]:
 
 ~~~~
 ~~~ xml
 <thing></thing>
 ~~~
 ~~~~
+
+[locb]: https://kramdown.gettalong.org/syntax.html#language-of-code-blocks
 
 Many of these languages are used for actual *sourcecode*, such as
 programs, messages, data format examples.  
