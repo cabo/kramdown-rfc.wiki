@@ -4,7 +4,7 @@ This wiki page collects some information on getting various additional
 tools to work that aid in creating and using SVG graphics with
 kramdown-rfc that are being generated from text-based specifications.
 
-Please see [below](#raw) for how to include SVG graphics as is.
+Please see [below](#including-raw-svg) for how to include SVG graphics as is.
 
 kramdown-rfc does not attempt to install any of the executables needed
 for this with its own installation.
@@ -305,7 +305,7 @@ TTL:8
 {: artwork-txt-options="-b 16 -n"}
 ~~~~~~
 
-# Including raw SVG {#raw}
+# Including raw SVG
 
 If you don't want to avail yourself of the support kramdown-rfc
 provides for generating dual-use text/graphics figures, you can simply
