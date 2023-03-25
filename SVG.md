@@ -305,7 +305,7 @@ TTL:8
 {: artwork-txt-options="-b 16 -n"}
 ~~~~~~
 
-# Including raw SVG
+# Including raw SVG {#raw}
 
 If you don't want to avail yourself of the support kramdown-rfc
 provides for generating dual-use text/graphics figures, you can simply
