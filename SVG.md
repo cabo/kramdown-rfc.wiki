@@ -4,6 +4,8 @@ This wiki page collects some information on getting various additional
 tools to work that aid in creating and using SVG graphics with
 kramdown-rfc that are being generated from text-based specifications.
 
+Please see [below](#raw) for how to include SVG graphics as is.
+
 kramdown-rfc does not attempt to install any of the executables needed
 for this with its own installation.
 The below gives installation instructions.
@@ -303,7 +305,34 @@ TTL:8
 {: artwork-txt-options="-b 16 -n"}
 ~~~~~~
 
+# Including raw SVG
+
+If you don't want to avail yourself of the support kramdown-rfc
+provides for generating dual-use text/graphics figures, you can simply
+use RFCXML to insert the SVG image and a placeholder for the plaintext
+version:
+
+~~~
+<figure>
+<name>NMS View of Device State</name>
+<artset>
+<artwork type="svg" src="https://www.rfc-editor.org/materials/format/svg/stream.svg "/>
+<artwork type="ascii-art">
+Artwork only available as SVG (PDF and HTML)
+</artwork>
+</artset>
+</figure>
+~~~
+
+Future versions of kramdown-rfc may support this more by running
+svgcheck on the included graphics and inserting this into the
+generated XML.
+Please open an issue on [this github repo](https://rfc.space) if you need
+such support.
+
 <!--  LocalWords:  plantuml Homebrew RFCXML svgcheck Gantt SVG
  -->
 <!--  LocalWords:  executables kramdown
  -->
+
+
