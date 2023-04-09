@@ -347,6 +347,16 @@ already generated (possibly by some other tool than kramdown-rfc):
 $ kramdown-rfc-clean-svg-ids draft-ietf-tcpm-rfc8312bis-15.xml >cleaned.xml
 ~~~
 
+Note that the cleanup operation may report unused IDs emitted by some
+tools; these are indicative of some wastefulness in the generated SVG
+but do not by themselves cause a problem.
+
+~~~
+*** warning: unused ID: E1-STIXWEBMAIN-7B
+*** warning: unused ID: E1-STIXWEBMAIN-7D
+*** warning: unused ID: E1-STIXWEBMAIN-28, E1-STIXWEBMAIN-29
+~~~
+
 
 ## Including raw SVG
 
