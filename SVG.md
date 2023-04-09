@@ -305,7 +305,50 @@ TTL:8
 {: artwork-txt-options="-b 16 -n"}
 ~~~~~~
 
-# Including raw SVG
+## Pitfalls
+
+### SVG ID Collisions
+
+Many of the tools that can be employed by kramdown-rfc will generate
+valid SVG output that can be included in an `svg` element in RFCXML.
+However, often a tool is employed for more than one figure.
+Unfortunately, some tools generate similar XML ID attribute values
+that then collide between the `svg` elements that have been generated
+by this tool.
+
+If this is the case, when generating HTML or PDF `xml2rfc` then
+creates large numbers (often hundreds) of warnings that look like:
+
+~~~
+draft.xml(551): Warning: Duplicate attribute id="E1-STIXWEBNORMALI-1D45A" found after including svg from inline:b'<svg xmlns:xlink="http://www.w3' ....  This can cause problems with some browsers.
+~~~
+
+Since version 1.6.29, kramdown-rfc can modify the IDs used in RFCXML
+in such a way that the IDs no longer collide.
+However, this operation takes some CPU that appreciably adds to
+kramdown-rfc's processing time.
+The operation also is risky in that there may be cases where the
+result of the simple identifier replacement as implemented now is not
+fully correct.
+
+Therefore, performing this operation has been made optional.
+
+Enable with this line in the YAML header:
+
+~~~ yaml
+svg-id-cleanup: true
+~~~
+
+As an alternative, kramdown-rfc also includes a separate tool
+`kramdown-rfc-clean-svg-ids` that can be used to process an XML file
+already generated (possibly by some other tool than kramdown-rfc):
+
+~~~ shell
+$ kramdown-rfc-clean-svg-ids draft-ietf-tcpm-rfc8312bis-15.xml >cleaned.xml
+~~~
+
+
+## Including raw SVG
 
 If you don't want to avail yourself of the support kramdown-rfc
 provides for generating dual-use text/graphics figures, you can simply
