@@ -138,7 +138,7 @@ An automatic reference can be aliased so that a different reference identifier i
 
 ~~~ yaml
 informative:
-  RFC7230: HTTP11
+  HTTP11: RFC7230
 ~~~
 
 Here, both references to RFC7230 and the references section will use `[HTTP11]` as a reference identifier, instead of `[RFC2730]`.
