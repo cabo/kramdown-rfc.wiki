@@ -203,7 +203,7 @@ RFCXML integration via svgcheck does not work very well yet.
 for plaintext
 
 `npm install -g tex2svg`
-\\
+
 `brew install utftex`
 
 ## Related tools
