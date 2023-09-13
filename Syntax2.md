@@ -489,7 +489,8 @@ Backwater contains the appendices of the document. For example,
 ~~~ markdown
 --- back
 
-# Acknowledgements 
+# Acknowledgements {#Acknowledgements}
+{: numbered="false"}
 
 I'd like the thank the academy...
 ~~~
