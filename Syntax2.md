@@ -33,6 +33,7 @@ The very first YAML section has no name, and contains document metadata that map
 * `smart_quotes` (array): Four entity names or character numbers to use as quotes (left single, right single, left double, right double).
 * `title` (string): The document title 
 * `updates` (string): RFC number(s) or Internet-Draft name(s) that this document will update, comma-separated 
+* `v` (integer): The version of xml2rfc syntax to produce; set this to 3 ordinarily, 2 only if you know what you are doing
 * `venue` (hash): Information about where the draft is discussed; see below for content model
 * `wg` or `workgroup` (string): The Working Group (IETF) or Research Group (IRTF) from which this document originates
 
