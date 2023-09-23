@@ -200,6 +200,11 @@ The contents of the `venue` hash are used to automatically generate a note secti
 * `repo`: A URL for the draft's repository.
 * `type`: The type of group; e.g., "Working Group", "Research Group". If not given, will be inferred from the e-mail address.
 
+### Flags
+
+Flags instruct kramdown-rfc to vary the XML output:
+
+* `autolink-iref-cleanup`: when set to `true`, supresses auto-links (generated using the kramdown's ["abbrev" syntax](#index-entries)) from text inside a section when it links to the section itself.
 
 # `abstract` -- Abstract
 
