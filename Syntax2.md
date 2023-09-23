@@ -204,7 +204,11 @@ The contents of the `venue` hash are used to automatically generate a note secti
 
 Flags instruct kramdown-rfc to vary the XML output:
 
-* `autolink-iref-cleanup`: when set to `true`, supresses auto-links (generated using the kramdown's ["abbrev" syntax](#index-entries)) from text inside a section when it links to the section itself.
+* `autolink-iref-cleanup`: when set to `true`, supresses auto-links
+  (generated using the kramdown's ["abbrev" syntax](#index-entries))
+  from text inside a section when it links to the section itself;
+  consolidate any index entries automatically generated to point to
+  the entire section.
 
 # `abstract` -- Abstract
 
