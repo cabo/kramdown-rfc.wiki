@@ -338,6 +338,24 @@ References within a document can be made to anchors defined like this:
 Foo is a widget ({{widget}}) that...
 ~~~
 
+As a (somewhat brittle) simplification, kramdown automatically
+generates "slugified" (lower cased, separated with hyphens) anchors
+from the title:
+
+~~~ markdown
+
+# ...
+
+Details about the new registries can be found in {{iana-considerations}}.
+
+...
+
+# IANA Considerations
+~~~
+
+(This is useful for shorter titles less like to change, such as IANA
+Considerations, Introduction, etc.)
+
 ## Source Code and Artwork
 
 Sourcecode and artwork elements are both generated with the code block syntax. For example:
@@ -499,7 +517,7 @@ Backwater contains the appendices of the document. For example,
 ~~~ markdown
 --- back
 
-# Acknowledgements {#Acknowledgements}
+# Acknowledgements
 {: numbered="false"}
 
 I'd like to thank the academy...
