@@ -498,7 +498,7 @@ Backwater contains the appendices of the document. For example,
 # Acknowledgements {#Acknowledgements}
 {: numbered="false"}
 
-I'd like the thank the academy...
+I'd like to thank the academy...
 ~~~
 
 Markup inside a back section has the same syntax as the main document.
