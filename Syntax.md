@@ -26,6 +26,13 @@ where the contents of a figure was machine-generated:
 environment variable `KRAMDOWN_SAFE`; it may not be as useful for
 online tools as it is for Makefile-driven draft generation.)
 
+If you would like to include a file inside an included file, the parent file must use `include-nested` instead of `include`.
+
+In the parent file:
+```markdown
+{::include-nested ./section/child.md}
+```
+
 ### {{}} syntax (links)
 
 In markdown, an internal reference with an empty link text should have the form `[](#RFC7252)`.
