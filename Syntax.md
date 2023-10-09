@@ -242,8 +242,8 @@ write down the full index entries instead (last example).
 ### Special IAL attributes
 
 (IAL = [Inline Attribute Lists][IALs], a kramdown extension borrowed from
-Maruku.  Note that the kramdown support for ALD = [Attribute Definition
-Lists][ALDs] comes free of charge with markdown and has been used to factor out
+Maruku.  Note that the kramdown support for ALD = [Attribute List Definitions][ALDs]
+comes free of charge with markdown and has been used to factor out
 some ugly, repetitive IALs.)
 
 [IALs]: http://kramdown.gettalong.org/syntax.html#inline-attribute-lists
