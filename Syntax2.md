@@ -509,6 +509,33 @@ There are also some element-specific hacks, such as:
 
 * codespans are converted to `style="verb"`, em/strong to `emph/strong`
 
+* definition lists can be annotated one of three ways in one of four places:
+
+   * The `<dl>` element is annotated by preceding the first definition with a block [IAL] that starts in the first column.
+     This must be on the line immediately preceding that first definition (with no blank lines), which cannot contain any non-IAL content.
+     See line 1 below.
+
+   * Alternatively, the `<dl>` element can be annotated by following the last definition with a block [IAL], starting in the first column also.  
+     See line 9 below.  Both top and bottom IALs are combined.
+
+   * The `<dt>` element is annotated by preceding the definition line with an [IAL].  
+     See line 2 below.
+
+   * The `<dd>` element can receive a block-level IAL by adding it to an indented line immediately after the definition text.  
+     See line 5 below.
+
+~~~~
+1. {: newline="true"}
+2. {:#dt-anchor} Definition:
+3. 
+4. : The body of the `<dd>` element contains a definition.
+5.   {: anchor="definition-text"}   <!-- This is the long form of {:#definition-text}, as applied to the <dd> element -->
+6.
+7. Second Definition:
+8. : The body of the second definition.
+9. {:#dl-anchor}
+~~~~
+
 
 # `back` -- Appendices
 
