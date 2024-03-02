@@ -231,7 +231,7 @@ One or more additional sections can be created before or after the document cont
 For example:
 
 ~~~
----note_Note_to_Readers
+--- note_Note_to_Readers
 
 You probably don't want to read this yet.
 ~~~
