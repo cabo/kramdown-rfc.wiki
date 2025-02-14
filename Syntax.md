@@ -110,20 +110,21 @@ I-D submit system and at the RFC editor.)
 
 [hack]: http://www.tzi.de/~cabo/contact-hack.sh
 
-No longer necessary, as xml2rfc now accepts full repertoire:
-: Within the limitations created by the above grammar issues, this
-  syntax can also be abused to work around limitations in using beyond-ASCII
-  characters in running text:
-
-  ~~~
-  set {{{α}{}}}<sub>aimd</sub> to 1 once W<sub>est</sub> reaches W_max (#2)
-  {{{Voilà}}}.
-  ~~~
-
-  This makes use of the undocumented XML2RFC feature that beyond-Latin
-  fullnames can be used with an empty asciiFullname, leading to the
-  weird bracefest around the α (which is Greek, not Latin).
-
+> [!NOTE]
+> Workaround that is No longer necessary, as xml2rfc now accepts full repertoire:
+>
+> Within the limitations created by the above grammar issues, this
+> syntax can also be abused to work around limitations in using beyond-ASCII
+> characters in running text:
+> 
+> ~~~
+> set {{{α}{}}}<sub>aimd</sub> to 1 once W<sub>est</sub> reaches W_max (#2)
+> {{{Voilà}}}.
+> ~~~
+> 
+> This makes use of the undocumented XML2RFC feature that beyond-Latin
+> fullnames can be used with an empty asciiFullname, leading to the
+> weird bracefest around the α (which is Greek, not Latin).
 
 (And please note the discussion in
 <https://mailarchive.ietf.org/arch/msg/rfc-markdown/e9nnRhTVna5zM2wyfa-l-smYUMw>
