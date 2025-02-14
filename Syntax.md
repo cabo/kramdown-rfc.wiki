@@ -217,6 +217,16 @@ This version also wraps all occurrences of the normative terms in semantic tags 
 {::boilerplate bcp14}
 ~~~
 
+A much better way to reference these two RFCs is to directly reference
+BCP14:
+
+~~~
+{::boilerplate bcp14-tagged-bcp14}
+~~~
+
+The downside is that idnits won't understand what's going on.
+(But that's true anyway, so you get a few more warnings to ignore.)
+
 ### Abbreviations ➔ automatic irefs
 
 A kramdown mapping from an abbreviation to a full phrase is instead
