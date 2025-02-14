@@ -111,17 +111,17 @@ I-D submit system and at the RFC editor.)
 [hack]: http://www.tzi.de/~cabo/contact-hack.sh
 
 > [!NOTE]
-> Workaround that is No longer necessary, as xml2rfc now accepts full repertoire:
+> Workaround that is no longer necessary, as xml2rfc now accepts full repertoire:
 >
 > Within the limitations created by the above grammar issues, this
 > syntax can also be abused to work around limitations in using beyond-ASCII
 > characters in running text:
-> 
+>
 > ~~~
 > set {{{α}{}}}<sub>aimd</sub> to 1 once W<sub>est</sub> reaches W_max (#2)
 > {{{Voilà}}}.
 > ~~~
-> 
+>
 > This makes use of the undocumented XML2RFC feature that beyond-Latin
 > fullnames can be used with an empty asciiFullname, leading to the
 > weird bracefest around the α (which is Greek, not Latin).
@@ -370,9 +370,9 @@ There are some additions for evoking other XML features:
 * `pi`: a hash named "pi" allows adding processing instructions of the form `<?rfc
   name="value" ?>` to the front matter.  A value that is not given
   (i.e., nil) is interpreted as "yes", as is `true`.  `false` turns
-  into "no".  
+  into "no".
 
-  
+
   ~~~ yaml
   pi:
     toc: yes
@@ -386,11 +386,42 @@ There are some additions for evoking other XML features:
 
   As an abbreviation, if all values are "yes", the hash
   can be replaced by an array of names, as in (without the `tocdepth` setting):
-  
+
   ~~~ yaml
   pi: [toc, sortrefs, symrefs, compact, comments]
   ~~~
-  
+
+* `v3xml2rfc`: another hash carrying processing instructions, here the
+  `<?v3xml2rfc` processing instructions that control specific
+  functions of a modern xml2rfc.
+
+  ~~~ yaml
+  v3xml2rfc:
+    silence:
+    - Expected one of the permitted words or phrases from RFC 2119
+    - The document date .*? is more than 3 days away from today's date
+    - Found SVG with width or height specified
+    table_borders: light
+  ~~~
+
+  `silence` is an array of strings or regular expressions (both are
+  tried when interpreting them) that are matched against warnings
+  emitted by xml2rfc.
+  If the warning matches against any of the array elements, it is not
+  emitted.
+  (Some of the warnings listed here possibly are going away as they
+  often are silenced or probably should be.)
+  Unfortunately, some warnings are emitted before this array is
+  processed (e.g., warnings nudging the user towards `xinclude`).
+
+  `table_borders` can be used to select one of "full" (v3 default),
+  "light" (more like the xml2rfc v2 default, no horizontal lines), or
+  "minimal" (very lightweight, no vertical lines either).
+  Including the PI in the YAML header makes the setting global.
+  (In theory, a construct like `<?v3xml2rfc table_borders="minimal"
+  ?>` can be inserted ahead of a table to influence that; this didn't
+  work when tested.)
+
 ### References
 
 The YAML keys `normative` and `informative` are maps (hashes) that
