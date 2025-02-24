@@ -355,7 +355,11 @@ Explicitly setting the date to false makes the date disappear; this is
 not the same as leaving it out (setting it to null, effectively), as
 the "n.d." can serve as a reminder to the author that a date is missing.
 
+### Other XML features in the YAML header {#other-xml}
+
 There are some additions for evoking other XML features:
+
+#### XML entities
 
 * `entity`: a hash named "entity" is turned into additional entity
   declarations that then can be referenced as `{{&entityname}}` in the
@@ -366,6 +370,7 @@ There are some additions for evoking other XML features:
     SELF: "[RFCXXXX]"
   ~~~
 
+#### XML processing instructions (PI)
 
 * `pi`: a hash named "pi" allows adding processing instructions of the form `<?rfc
   name="value" ?>` to the front matter.  A value that is not given
@@ -390,6 +395,8 @@ There are some additions for evoking other XML features:
   ~~~ yaml
   pi: [toc, sortrefs, symrefs, compact, comments]
   ~~~
+
+#### v3xml2rfc
 
 * `v3xml2rfc`: another hash carrying processing instructions, here the
   `<?v3xml2rfc` processing instructions that control specific
