@@ -1,6 +1,8 @@
 This page collects snippets for copy/paste that have been found useful to have on quick-dial.
 
-## kramdown_options in YAML:
+# Snippets for YAML front matter
+
+## kramdown_options in YAML
 
 These are processing options that are often selected.
 
@@ -32,6 +34,8 @@ v3xml2rfc:
 ## author or contributor section:
 
 Use the vertical bar `|` to separate first name(s) from last name(s).
+A text string in the contributor list is used to start the section.
+`contribution:` is used for a small text string attached to an entry.
 
 ~~~
 author:
