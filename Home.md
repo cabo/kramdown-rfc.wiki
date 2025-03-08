@@ -9,3 +9,5 @@ This wiki contains some development documents in the process of updating to XML2
 [Working with SVG graphics](https://github.com/cabo/kramdown-rfc2629/wiki/SVG)
 
 [Autoloading display of HTML in browser](https://github.com/cabo/kdwatch/blob/main/README.md)
+
+[Quarry — snippets for copy/paste](https://github.com/cabo/kramdown-rfc2629/wiki/Quarry)
