@@ -57,3 +57,10 @@ contributor:
     Peter started all this.
 
 ~~~
+
+## Tools
+
+### Looking for missed opportunities for section references
+
+Emacs (occur on HTML): `[^>]\(Section\|Appendix\)`
+
