@@ -202,7 +202,7 @@ RFCXML integration via svgcheck does not work very well yet.
 * math: display math using [tex2svg][] for HTML/PDF and [utftex][]
 for plaintext
 
-`npm install -g tex2svg`
+`npm install -g mathjax-node-cli`
 
 `brew install utftex`
 
