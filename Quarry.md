@@ -4,7 +4,22 @@ This page collects snippets for copy/paste that have been found useful to have o
 
 ## kramdown_options in YAML
 
-These are processing options that are often selected.
+These are processing options that are often selected:
+
+* `ol_start_at_first_marker` starts a numbered list with the number
+  found at the start of the first item.
+  (This would be the default, but there are dusty decks that rely on
+  starting at 1 always.)
+* `nested_ol_types` automatically selects the formats given (see
+  `type=` in `<ol>`) for nested numbered lists.
+* `transliterated_header_ids` transliterates non-ASCII characters in
+  headers when automatically generating anchor IDs; this is useful where
+  non-Latin writing systems (e.g., for names, formulae) are used in
+  headers.
+  `gem install stringex` to obtain the gem with the transliteration
+  functionality.
+* `auto_id_prefix` adds the given prefix to automatically generated
+  anchor IDs, `sec-` is a popular prefix for Section numbers.
 
 ~~~
 kramdown_options:
@@ -14,11 +29,37 @@ kramdown_options:
   auto_id_prefix: sec-
 ~~~
 
+Upon ingestion of markdown, kramdown detects certain typographical
+symbols (dashes, ellipses, certain kinds of quotes).
+By a default specificaly in kramdown-rfc, these are written out in the
+XML output in the form shown below.
+The below can be added explicitly to the header to specify different
+output, e.g., selecting a format for the Em-dash that may be more
+comfortable for the RFC editor.
+Specifying any of this at all returns the output from the ASCIIized
+kramdown-rfc defaults to kramdown defaults, which is using Unicode
+characters.
+If that is not desired, it may be beneficial to copy all of the below
+and make the adaptations where needed.
+(Note that detection of typographical quotes uses a different
+mechanism.)
+
+~~~
+typographic_symbols:
+  mdash: "---"
+  ndash: "--"
+  hellip: "..."
+  laquo_space: "<< "
+  raquo_space: " >>"
+  laquo: "<<"
+  raquo: ">>"
+~~~
+
 ## xml2rfc v3 options
 
 These are processing instructions understood by xml2rfc.
-Right now, this includes silencing warnings and selecting plaintext
-table layout variants.
+Right now, this includes silencing warnings and selecting layout
+variants for rendering tables in the plaintext form.
 
 ~~~
 v3xml2rfc:
