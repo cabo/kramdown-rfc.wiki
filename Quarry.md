@@ -41,8 +41,6 @@ kramdown-rfc defaults to kramdown defaults, which is using Unicode
 characters.
 If that is not desired, it may be beneficial to copy all of the below
 and make the adaptations where needed.
-(Note that detection of typographical quotes uses a different
-mechanism.)
 
 ~~~
 typographic_symbols:
@@ -53,6 +51,27 @@ typographic_symbols:
   raquo_space: " >>"
   laquo: "<<"
   raquo: ">>"
+~~~
+
+Note that detection of typographical quotation marks (quotes) uses a
+different mechanism, which lists representations for left single
+quotes, right single quotes, left double quotes, right double quotes,
+in an array of four elements that are either Unicode scalar values
+(integers) or HTML entity names.
+
+~~~
+smart_quotes: false                          # default typewriter
+smart_quotes: [apos, apos, quot, quot]       # " spelled out
+smart_quotes: [39, 39, 34, 34]               # " " numerically
+
+smart_quotes: true                           # EN (normal)
+smart_quotes: [lsquo, rsquo, ldquo, rdquo]   # " spelled out
+
+smart_quotes: [sbquo, lsquo, bdquo, ldquo]   # DE Anführungszeichen
+smart_quotes: [rsaquo, lsaquo, raquo, laquo] # DE Möwchen
+smart_quotes: [lsaquo, rsaquo, laquo, raquo] # CH
+smart_quotes: [sbquo, lsquo, 187, 171]       # mixed
+smart_quotes: [sbquo, lsquo, 10095, 10094]   # " weirder
 ~~~
 
 ## xml2rfc v3 options
