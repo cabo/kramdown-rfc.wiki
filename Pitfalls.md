@@ -110,6 +110,14 @@ Where interaction with automation is not desired (i.e., manual
 specification), anchors should be chosen that do not follow these
 conventions.
 
+**IANA References**: If you're wondering how to create an `IANA` anchor for your favorite registry, here's how:
+
+* Find the IANA registry in question, note its title.
+* Now go to [IETF BibXML Service](https://bib.ietf.org/) and search for it.
+* Found it? Good. Now look at the `docid.id` field (the first one listed). If it says `IANA jwt/claims` then your anchor is
+`IANA.jwt_claims` (`IANA.` prepended, and then the `/` is replaced by `_`).
+* Easy, right?
+
 ## Interaction with Markdown editors and processors
 
 ### VSCode
