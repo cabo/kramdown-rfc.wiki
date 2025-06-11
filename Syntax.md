@@ -346,14 +346,29 @@ The following hash keys create front matter elements or their attributes:
 | kw     | `<keyword>`            | String |
 
 An Author is structured like an [author in the references list](#author).
-A date can be null (for "n.d."), a YAML date (as in 2016-03-06), an
-integer for a year (2016),
+
+A date in a reference can be `null` (rendered as "n.d."), which is the
+same as entirely leaving it out (the "n.d." can serve as a reminder to
+the author that a date was forgotten to enter).
+Explicitly setting the date in a reference to `false` makes the date
+disappear, explicitly expressing the intent to have no date on
+the reference.
+
+The date can be given as a YAML date (as in `2016-03-06`), an
+integer for a year (`2016`),
 or a string that will be parsed into YYYY-MM (defaulting to now if
-that parse fails); an array of strings is joined and turned into the
-actual value of the `year` attribute.
-Explicitly setting the date to false makes the date disappear; this is
-not the same as leaving it out (setting it to null, effectively), as
-the "n.d." can serve as a reminder to the author that a date is missing.
+that parse fails).
+If an array of strings is given, this is joined into a single string
+and turned into the actual value of the `year` attribute, which can be
+used to represent more fuzzy forms of dates:
+
+~~~ yaml
+  living-standard:
+    title: "Some living standard that changes all the time"
+    date:
+    - Last Updated 2025-06-11
+~~~
+
 
 ### Other XML features in the YAML header {#other-xml}
 
