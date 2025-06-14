@@ -514,10 +514,10 @@ things that don't fit elsewhere.  A slightly over the top example:
       'HTTPBIS ticket': '#131, closed 2009-12-02'
 ~~~
 
-For reference information that does not have the key/value structure
-assumed by `seriesinfo`, `refcontent` (abbreviated `rc`) can be used,
-either with a single text string as in the example below or with an
-array of text strings:
+For reference information that does not actually have the key/value
+structure assumed by `seriesinfo`, `refcontent` (abbreviated `rc`) can
+be used, either with a single text string as in the example below or
+with an array of text strings:
 
 ~~~ yaml
   LZ77:
