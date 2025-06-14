@@ -505,7 +505,7 @@ things that don't fit elsewhere.  A slightly over the top example:
       "ISO/IEC": JTC1/SC2/WG2 N4246R2
       ISSN: "0001-0782"
       "ACM Press": "Communications of the ACM vol 13 no 7 pp 422-426"
-       "in: ECMA-262 6th Edition,": "The ECMAScript 2015 Language Specification"
+      "in: ECMA-262 6th Edition,": "The ECMAScript 2015 Language Specification"
       "Ph.D.": "Dissertation, University of California, Irvine"
       ISBN: 9780470747995
       DOI: 10.1109/MIC.2012.29
