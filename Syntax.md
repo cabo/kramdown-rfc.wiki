@@ -514,6 +514,48 @@ things that don't fit elsewhere.  A slightly over the top example:
       'HTTPBIS ticket': '#131, closed 2009-12-02'
 ~~~
 
+For reference information that does not have the key/value structure
+assumed by `seriesinfo`, `refcontent` (abbreviated `rc`) can be used,
+either with a single text string as in the example below or with an
+array of text strings:
+
+~~~ yaml
+  LZ77:
+    author:
+    - ins: J. Ziv
+    - ins: A. Lempel
+    title: A universal algorithm for sequential data compression
+    rc: IEEE Transactions on Information Theory, Vol. 23, No. 3, pp. 337-343
+    date: May 1977
+~~~
+
+leading to this plaintext rendering:
+
+~~~
+   [LZ77]     Ziv, J. and A. Lempel, "A universal algorithm for
+              sequential data compression", IEEE Transactions on
+              Information Theory, Vol. 23, No. 3, pp. 337-343, May 1977.
+~~~
+
+Note that (like for most scientific references) this specific example
+is, however, best done by instead using a DOI reference:
+
+~~~ yaml
+  LZ77: DOI.10.1109/TIT.1977.1055714
+~~~
+
+leading to this plaintext rendering:
+
+~~~
+   [LZ77-DOI] Ziv, J. and A. Lempel, "A universal algorithm for
+              sequential data compression", Institute of Electrical and
+              Electronics Engineers (IEEE), IEEE Transactions on
+              Information Theory vol. 23, no. 3, pp. 337-343,
+              DOI 10.1109/tit.1977.1055714, May 1977,
+              <https://doi.org/10.1109/tit.1977.1055714>.
+~~~
+
+
 ### Author {#author}
 
 An author key can be a single hash or an array of hashes, each an
