@@ -74,6 +74,21 @@ smart_quotes: [sbquo, lsquo, 187, 171]       # mixed
 smart_quotes: [sbquo, lsquo, 10095, 10094]   # " weirder
 ~~~
 
+## venue in YAML
+
+The YAML attribute "venue:" generates boilerplate before the introduction which points to where the document is being discussed, what WG it belongs to (if any), and where machine readable edits can be sent. (aka "pull requests" if git land).
+
+~~~
+venue:
+  group: groupname
+  mail: grouplist@ietf.org
+  github: author/gitreponame
+~~~
+
+https://github.com/cabo/kramdown-rfc/wiki/Syntax2#venue gives more detail.
+
+
+
 ## xml2rfc v3 options
 
 These are processing instructions understood by xml2rfc.
