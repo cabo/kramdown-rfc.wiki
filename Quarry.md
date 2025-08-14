@@ -85,6 +85,8 @@ venue:
   github: author/gitreponame
 ~~~
 
+The attribute `repo` can be used when the repo is not on github.
+
 https://github.com/cabo/kramdown-rfc/wiki/Syntax2#venue gives more detail.
 
 
