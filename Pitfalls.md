@@ -122,8 +122,8 @@ conventions.
 
 The preferred syntax for references in kramdown-rfc employs double
 braces as in `{{anchorname}}`.
-This syntax provides useful kramdown-rfc extensions such as `{{Sections 3.4 and
-4.2.1 of RFC8949@STD94}}.
+This syntax supports useful kramdown-rfc extensions such as `{{Sections 3.4 and
+4.2.1 of RFC8949@STD94}}`.
 
 Markdown itself also provides several link constructs including `[anchorname][]`.
 In this particular case, the upstream kramdown project also allows
