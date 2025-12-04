@@ -118,6 +118,25 @@ conventions.
 `IANA.jwt_claims` (`IANA.` prepended, and then the `/` is replaced by `_`).
 * Easy, right?
 
+### Reference (and cross-link) Syntax
+
+The preferred syntax for references in kramdown-rfc employs double
+braces as in `{{anchorname}}`.
+This syntax provides useful kramdown-rfc extensions such as `{{Sections 3.4 and
+4.2.1 of RFC8949@STD94}}.
+
+Markdown itself also provides several link constructs including `[anchorname][]`.
+In this particular case, the upstream kramdown project also allows
+leaving out the second empty pair of brackets, as in `[anchorname]`
+(see <https://kramdown.gettalong.org/syntax.html#reference-links>).
+This allows parsing of quickly pasted in text that has references such as
+`[RFC8949]` in it.
+
+The pitfall with this is that two references in a row written this
+way, `[anchor1] [anchor2]`, will be parsed as a single reference with
+link text `anchor1` and link identifier `anchor2`.
+
+
 ## Interaction with Markdown editors and processors
 
 ### VSCode
