@@ -252,6 +252,8 @@ and installable from <https://github.com/luismartingarcia/protocol>.
 This tool requires manual installation from its `setup.py`;
 note that this is different from what you get with `pip3 install
 protocol`.
+<br/>
+**Update**: problems have been reported with setup.py; clone the fork at <https://github.com/cabo/protocol> and install with `pip3 install .` when in the directory of that clone.
 
 It can be used standalone, e.g. in
 
