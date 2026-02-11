@@ -293,6 +293,8 @@ TTL:8
 to create conventional ascii art box diagrams for text rendering in
 conjunction with SVG for the HTML rendering.
 
+<img width="975" height="243" alt="protocol-32-wide" src="https://github.com/user-attachments/assets/dee712ad-e4d2-4f7d-84d5-d1938227e7d3" />
+
 The previous example also shows how to provide command line options to
 the SVG-creating tool.  An analogous example for providing command
 line options to the plaintext-creating tool (here: 16 bits per row, no
@@ -306,6 +308,7 @@ TTL:8
 ~~~
 {: artwork-txt-options="-b 16 -n"}
 ~~~~~~
+<img width="541" height="271" alt="protocol-16-wide" src="https://github.com/user-attachments/assets/5cc197e2-4acf-4edc-aeb0-2472e271a058" />
 
 ## Pitfalls
 
