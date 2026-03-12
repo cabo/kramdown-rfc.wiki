@@ -16,9 +16,13 @@ Examples (here for json -- you must give a type so kramdown-rfc selects `<source
 { "a": "verylongstringthatjsoncannotbreakintomultiplelinesoweneedRFC8792todothatwork" }
 ~~~
 {: post="fold" }
+```
 
-The first example does the folding with an include.
-The second is an option if there is no include (if you like your examples to be in the .md).
+The first example does the folding while processing an include.
+The second example demonstrates folding during post-processing (if you like your examples to be in the .md instead of including them).
+
+Traditionally, we have kept sourcecode outside the manuscripts so we could run tools on that, even if they really were edited by humans and should be seen in the context of the markdown.
+`kramdown-rfc-extract-sourcecode` changes that by neatly arranging all the sourcecode elements from an RFCXML file into a file tree; CI can now work on that.
 
 ## advanced use
 
@@ -26,6 +30,7 @@ The "fold" mechanics actually has options:
 
 ```
 {::include-fold55left2dry filename}
+or
 post="fold55left2dry"
 ```
 
