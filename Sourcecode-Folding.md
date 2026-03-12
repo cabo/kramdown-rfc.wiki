@@ -4,7 +4,9 @@ Kramdown-rfc can fold (RFC 8792) your sourcecode (code) blocks so they fit into 
 
 This can be done during including a file, or during post-processing a code block and creating a `<sourcecode>` element.
 
-Examples (here for json -- you must give a type so kramdown-rfc selects `<sourcecode>` over `<artwork>`.
+[types]: https://www.rfc-editor.org/rpc/wiki/doku.php?id=sourcecode-types
+
+Examples (here for json -- you must give a [sourcecode type][types] so kramdown-rfc selects `<sourcecode>` over `<artwork>`.
 ```
 ~~~ json
 {::include-fold filename}
@@ -24,7 +26,7 @@ The second example demonstrates folding during post-processing (if you like your
 Traditionally, we have kept sourcecode outside the manuscripts so we could run tools on that, even if they really were edited by humans and should be seen in the context of the markdown.
 `kramdown-rfc-extract-sourcecode` changes that by neatly arranging all the sourcecode elements from an RFCXML file into a file tree; CI can now work on that.
 
-## advanced use
+## Advanced Usage (styles)
 
 The "fold" mechanics actually has options:
 
