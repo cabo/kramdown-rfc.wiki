@@ -74,6 +74,7 @@ Authors (whether of the document of a reference) are hashes with the following c
 * `role`: Set to `editor` if the author is an editor.
 * `street`: The author's street.
 * `uri`: A URI for the author (e.g., home page).
+* `extaddr `: Extra address information.
 
 For example:
 
@@ -104,6 +105,15 @@ contributor:
      ({{advanced-arithmetic}}), 38, 257, 266 and 267
      ({{domain-specific}}), and contributed much of the text about
      these tags in this document.
+ - name: Hannes Tschofenig
+   org: University of the Bundeswehr Munich
+   extaddr: Institute of Distributed Intelligent Systems
+   abbrev: UniBw M.
+   street: Werner-Heisenberg-Weg 39
+   city: Neubiberg
+   code: 85577
+   country: Germany
+   email: Hannes.Tschofenig@gmx.net
  - name: Jane Doe
    ...
 ~~~
