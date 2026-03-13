@@ -37,12 +37,20 @@ post="fold55left2dry"
 ```
 
 The optional first number gives the number of columns (default as needed for RFC: 69, 55 in the above example).
-The additional string “left” is optional and causes aligning of broken off fragments to the left (default is right); if "left" is given, a number (here 2) is the number of columns used as indent for that (default 0).
+The additional string “left” is optional and causes aligning of broken off fragments to the left (default is to the right); if "left" is given, a number (here 2) is the number of columns used as indent for that (default 0).
 The additional string “dry” is optional and leaves out the many equals signs from the Note: line (style question). 
 
-So mainly the decision is align the broken-off fragments left or right, and, if left, how much indent to give.
-Right-aligned generally works best (and is default), so the fragments doe not get into the way of seeing the start of the lines.
+So mainly the decision is: align the broken-off fragments left or right, and, if left, how much indent to give.
+Right-aligned generally works best (and is default), so the fragments does not get into the way of seeing the start of the lines.
 For the OCD crowd, left-aligned provides something more orderly; "left" is much better if it is combined with an indent (like the 2 above).
+
+Note that you can use kramdown's ALD syntax to set a folding style:
+
+    {:myfold: post="fold55left2dry"}
+
+       ...
+
+    {: #fig4711 myfold title="pseudocode for using 4711 in practice"}
 
 ## TODOs:
 
