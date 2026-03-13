@@ -1,4 +1,25 @@
-# Section References into Reference Groups
+## References to papers
+
+For scientific publications, typically just using the DOI of a document is enough, as in the front YAML:
+
+    informative:
+      myanchor: DOI.10.1109/MIC.2012.29
+
+or inline in the text:
+
+    {{?anotheranchor=DOI.10.1109/MCOM.2017.1600534}}
+
+If you want to add an annotation, YAML syntax requires that you pull down the DOI reference:
+
+    informative:
+      thebook:
+        =: DOI.10.1002/9780470686218
+        ann: >
+          This contains the original description of the technique later described in RFC 8930.
+
+Note that the RFC editor is likely to tweak the references automatically generated from DOIs, so maybe you can leave the details to Ted Harrison, RFC production center's Citation Specialist (and possibly leave him an annotation to work from).
+
+## Section References into Reference Groups
 
 https://mailarchive.ietf.org/arch/msg/rfc-markdown/XZQ5f7YHQJ58e7sUfGHBWJ14xe8/
 
