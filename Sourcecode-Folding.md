@@ -26,6 +26,8 @@ The second example demonstrates folding during post-processing (if you like your
 Traditionally, we have kept sourcecode outside the manuscripts so we could run tools on that, even if they really were edited by humans and should be seen in the context of the markdown.
 `kramdown-rfc-extract-sourcecode` changes that by neatly arranging all the sourcecode elements from an RFCXML file into a file tree; CI can now work on that.
 
+The Datatracker's YANG checks do not do 8792 unfolding, the recommendation is not to fold YANG modules. Instead, wrap the descriptions in the source YANG file.
+
 ## Advanced Usage (styles)
 
 The "fold" mechanics actually has options:
