@@ -11,3 +11,7 @@ This wiki contains some development documents in the process of updating to XML2
 [Autoloading display of HTML in browser](https://github.com/cabo/kdwatch/blob/main/README.md)
 
 [Quarry — snippets for copy/paste](https://github.com/cabo/kramdown-rfc2629/wiki/Quarry)
+
+[References — advanced usage](https://github.com/cabo/kramdown-rfc/wiki/References-%E2%80%94-advanced-usage)
+
+[Sourcecode Folding](https://github.com/cabo/kramdown-rfc/wiki/Sourcecode-Folding)
