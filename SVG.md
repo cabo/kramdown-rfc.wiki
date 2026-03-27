@@ -110,6 +110,24 @@ Thomson.
 
 [aasvg]: https://github.com/martinthomson/aasvg
 
+The current release of aasvg assumes some support for RFC 9896, which
+isn't present in current versions of xml2rfc, so right now it is
+recommended to use
+
+`npm install -g aasvg@0.4.3`
+
+or, even simpler, when using Martin Thomson's [I-D-template][], create
+a file `package.json` in the home directory of the repository that
+contains
+
+```
+{
+  "dependencies": {
+    "aasvg": "^0.4.3"
+  }
+}
+```
+
 Two nice examples:
 
 https://thomas-fossati.github.io/draft-psa-token/draft-tschofenig-rats-psa-token.html#figure-1
