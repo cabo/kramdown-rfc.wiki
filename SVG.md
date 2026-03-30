@@ -117,15 +117,12 @@ recommended to use
 `npm install -g aasvg@0.4.3`
 
 or, even simpler, when using Martin Thomson's [I-D-template][], create
-a file `package.json` in the home directory of the repository that
-contains
+a file `package.json` in the home directory as follows
 
 ```
-{
-  "dependencies": {
-    "aasvg": "^0.4.3"
-  }
-}
+npm install --save aasvg@0.4.3
+git add package.json
+git commit -m "fix aasvg version to 0.4.3 for now" package.json
 ```
 
 Two nice examples:
