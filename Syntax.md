@@ -29,9 +29,56 @@ online tools as it is for Makefile-driven draft generation.)
 If you would like to include a file inside an included file, the parent file must use `include-nested` instead of `include`.
 
 In the parent file:
+
 ```markdown
 {::include-nested ./section/child.md}
 ```
+
+#### `include` flags
+
+`-nested` is one example for
+*include flags* that can be combined and appended to the command name:
+
+```markdown
+{::include-dedent-lines3..8 generated.txt}
+{::include-fold69hardleft4dry generated.json}
+```
+
+As of 1.7.39, supported include flags are:
+
+* `nested`: process include commands that are in the included text.
+* `linesN..M`, `linesN...M`: include only the selected 1-based line
+  range; the three-dot form excludes the end line.  `N` and/or `M` can be
+  left out and then stand for the start and end, respectively; e.g.,
+  `lines2..` includes from line 2 through the end.
+* `dedent`: remove common leading indentation from the included text.
+* `quote`: prefix each included line with "`> `".
+* `xml`: parse the included text as XML and include the re-serialized XML
+  content without any XML declaration or doctype.
+* `data`: base64-encode the included text as a data URI attribute value.
+* `fold`: fold the included text using RFC 8792 single-backslash line
+  wrapping (see below).
+* `all`: expand the path as a glob and include all matching files in
+  lexicographic sort order.
+  It is not an error if no file matches; this makes include-all useful
+  for including a file that may or may not be there (e.g., one
+  generated only after the first run by `kramdown-rfc-extract-figures-tables`).
+* `last`: expand the path as a glob and include only the last matching file.
+
+The `fold` flag accepts options in the form
+`fold[Ncolumns][hard][left[Nspaces]][dry]`:
+
+* `Ncolumns`: target fold column; omitted or `0` uses the default of 69.
+* `hard`: fold at the requested column unconditionally.  Without this option,
+  folding may move the break earlier when the requested column falls within a
+  sequence of letters, digits, or `_`, so that the sequence stays intact.
+* `left`: instead of aligning continuation lines to the right, use a fixed
+  continuation indentation specified by `Nspaces`; `left` without a
+  number means zero spaces, and `left4` means four spaces.
+* `dry`: use the plain RFC 8792 notice instead of padding it with `=`
+  characters.
+
+
 
 ### {{}} syntax (links)
 
