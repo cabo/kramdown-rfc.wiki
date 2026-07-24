@@ -1,4 +1,4 @@
-This wiki contains some development documents in the process of updating to XML2RFCv3.
+Wiki-based documentation for kramdown-rfc (and relevant aspects of xml2rfc).
 
 Please also see the RFC editor's [Rosetta Stone](https://authors.ietf.org/en/rfcxml-markdown-syntax-tables).
 
