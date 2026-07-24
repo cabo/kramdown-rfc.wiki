@@ -1,5 +1,7 @@
 This wiki contains some development documents in the process of updating to XML2RFCv3.
 
+Please also see the RFC editor's [Rosetta Stone](https://authors.ietf.org/en/rfcxml-markdown-syntax-tables).
+
 [Syntax](https://github.com/cabo/kramdown-rfc2629/wiki/Syntax)
 
 [A more educational take at the syntax (thanks, Mark Nottingham!)](https://github.com/cabo/kramdown-rfc2629/wiki/Syntax2)
