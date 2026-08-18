@@ -76,7 +76,7 @@ smart_quotes: [sbquo, lsquo, 10095, 10094]   # " weirder
 
 ## venue in YAML
 
-The YAML attribute "venue:" generates boilerplate before the introduction which points to where the document is being discussed, what WG it belongs to (if any), and where machine readable edits can be sent. (aka "pull requests" if git land).
+The YAML attribute "venue:" generates boilerplate before the introduction which points to where the document is being discussed, what WG/RG it belongs to (if any), and where machine readable edits can be sent (aka "pull requests" if git land).
 
 ~~~
 venue:
@@ -85,7 +85,7 @@ venue:
   github: author/gitreponame
 ~~~
 
-The attribute `repo` can be used when the repo is not on github.
+The attribute `repo` can be used instead of `github` when the repo is not on github.
 
 https://github.com/cabo/kramdown-rfc/wiki/Syntax2#venue gives more detail.
 
