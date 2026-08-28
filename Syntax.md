@@ -44,7 +44,7 @@ In the parent file:
 {::include-fold69hardleft4dry generated.json}
 ```
 
-As of 1.7.39, supported include flags are:
+As of 1.7.40, supported include flags are:
 
 * `nested`: process include commands that are in the included text.
 * `linesN..M`, `linesN...M`: include only the selected 1-based line
@@ -73,8 +73,10 @@ The `fold` flag accepts options in the form
   folding may move the break earlier when the requested column falls within a
   sequence of letters, digits, or `_`, so that the sequence stays intact.
 * `left`: instead of aligning continuation lines to the right, use a fixed
-  continuation indentation specified by `Nspaces`; `left` without a
-  number means zero spaces, and `left4` means four spaces.
+  continuation indentation from column 1 as specified by `Nspaces`;
+  `left` without a number means zero spaces, and `left4` means four spaces.
+* `indent`: similar to `left`, but counting spaces from the
+  indentation of the original line.
 * `dry`: use the plain RFC 8792 notice instead of padding it with `=`
   characters.
 
@@ -225,7 +227,7 @@ Another questionable paragraph.[^1]
 
 Please take note of the syntax of kramdown [footnotes][] (emphasis and redactions mine):
 
-* The footnote name in square brackets, optionally indented up to three spaces,
+* The footnote name appears in square brackets, optionally indented up to three spaces,
 * then a colon and one or more optional spaces,
 * then the text of the footnote
 * and optionally more text on the following lines **which have to
